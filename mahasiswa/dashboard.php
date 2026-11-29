@@ -1,13 +1,18 @@
 <?php
 require_once '../config.php';
+// hanya mahasiswa yang login yang boleh masuk
 cek_login('mahasiswa');
 
 $userId = (int) $_SESSION['user_id'];
 $bulanIni = (int) date('n');
 $tahunIni = (int) date('Y');
+
+// rentang bulan ini: tanggal 1 sampai sebelum tanggal 1 bulan depan
 $awalBulan = date('Y-m-01');
 $awalBulanBerikutnya = date('Y-m-01', strtotime('+1 month'));
 
+// ambil total pemasukan/pengeluaran (semua waktu dan bulan ini) dalam 1 query
+// pakai prepared statement biar aman dari SQL injection
 $stmt = mysqli_prepare(
     $koneksi,
     "SELECT
@@ -31,10 +36,12 @@ mysqli_stmt_execute($stmt);
 $ringkasan = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 mysqli_stmt_close($stmt);
 
+// saldo = semua pemasukan - semua pengeluaran
 $totalSaldo = (float) $ringkasan['total_pemasukan'] - (float) $ringkasan['total_pengeluaran'];
 $pemasukanBulanIni = (float) $ringkasan['pemasukan_bulan_ini'];
 $pengeluaranBulanIni = (float) $ringkasan['pengeluaran_bulan_ini'];
 
+// ambil batas anggaran bulan ini (kalau ada)
 $stmt = mysqli_prepare(
     $koneksi,
     'SELECT batas_nominal
@@ -49,9 +56,12 @@ $anggaran = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 mysqli_stmt_close($stmt);
 
 $batasAnggaran = $anggaran ? (float) $anggaran['batas_nominal'] : 0;
+
+// peringatan muncul kalau pengeluaran sudah 80% atau lebih dari batas
 $peringatanAnggaran = $batasAnggaran > 0
     && $pengeluaranBulanIni >= ($batasAnggaran * 0.8);
 
+// lebar bar grafik: nilai terbesar jadi 100%, yang lain dibandingkan
 $nilaiMaksimumGrafik = max($pemasukanBulanIni, $pengeluaranBulanIni);
 $lebarPemasukan = $nilaiMaksimumGrafik > 0
     ? round(($pemasukanBulanIni / $nilaiMaksimumGrafik) * 100, 2)
@@ -60,6 +70,7 @@ $lebarPengeluaran = $nilaiMaksimumGrafik > 0
     ? round(($pengeluaranBulanIni / $nilaiMaksimumGrafik) * 100, 2)
     : 0;
 
+// ambil tips keuangan paling baru dari admin
 $stmt = mysqli_prepare(
     $koneksi,
     'SELECT judul, konten
@@ -91,7 +102,7 @@ mysqli_stmt_close($stmt);
     <div class="page-shell nb-grid-bg">
         <div class="page-container">
 
-            <!-- Top Navigation Bar (Shared Shell) -->
+            <!-- navbar atas -->
             <header class="top-header nb-shadow-lg">
                 <a href="dashboard.php" class="brand-link">
                     <div class="brand-icon nb-shadow-sm">
@@ -122,12 +133,13 @@ mysqli_stmt_close($stmt);
                 </nav>
 
                 <div class="header-actions">
-                    <!-- Notification Bell + Popover -->
+                    <!-- lonceng notifikasi, fungsi toggle ada di app.js -->
                     <div class="relative-wrap">
                         <button type="button"
                             onclick="window.__nbToggle && window.__nbToggle('nb-notif-popover')"
                             aria-label="Notifications" class="icon-btn nb-shadow-sm nb-press">
                             <span class="material-symbols-outlined icon-20" aria-hidden="true">notifications</span>
+                            <!-- tanda "!" hanya muncul kalau budget hampir habis -->
                             <?php if ($peringatanAnggaran): ?>
                                 <span id="nb-bell-badge" class="bell-badge font-label text-label-sm tabular-nums">!</span>
                             <?php endif; ?>
@@ -140,6 +152,7 @@ mysqli_stmt_close($stmt);
                                     class="mark-read-btn font-label text-label-sm uppercase nb-press">Tandai dibaca</button>
                             </header>
                             <ul class="notif-list">
+                                <!-- notifikasi budget, hanya tampil kalau kena batas 80% -->
                                 <?php if ($peringatanAnggaran): ?>
                                     <li class="notif-item">
                                         <div class="notif-avatar bg-warning">
@@ -176,7 +189,7 @@ mysqli_stmt_close($stmt);
                 </div>
             </header>
 
-            <!-- Greeting -->
+            <!-- sapaan -->
             <section class="greeting-section">
                 <div class="greeting-row">
                     <div class="greeting-title">
@@ -186,11 +199,12 @@ mysqli_stmt_close($stmt);
                                 fill="#D9FF00" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"></path>
                         </svg>
                     </div>
+                    <!-- htmlspecialchars biar aman dari XSS -->
                     <p class="font-headline text-headline-md text-muted">Halo, <?= htmlspecialchars($_SESSION['nama'], ENT_QUOTES, 'UTF-8') ?>.</p>
                 </div>
             </section>
 
-            <!-- Budget Warning Banner if triggered -->
+            <!-- banner peringatan, tampil kalau pengeluaran >= 80% budget -->
             <?php if ($peringatanAnggaran): ?>
                 <div role="status" class="toast-item nb-shadow bg-warning" style="display:flex; align-items:center; justify-content:space-between; gap:16px;">
                     <div style="display: flex; align-items: center; gap: 12px;">
@@ -204,9 +218,9 @@ mysqli_stmt_close($stmt);
                 </div>
             <?php endif; ?>
 
-            <!-- Summary Metrics Row (3 KPI Cards) -->
+            <!-- 3 kartu ringkasan -->
             <section aria-label="Ringkasan keuangan" class="kpi-grid">
-                <!-- Total Saldo -->
+                <!-- total saldo -->
                 <article class="card card-elevated nb-shadow-lg">
                     <header class="card-header">
                         <h2 class="font-headline text-title-md">Total Saldo</h2>
@@ -220,7 +234,7 @@ mysqli_stmt_close($stmt);
                     </div>
                 </article>
 
-                <!-- Pemasukan Bulan Ini -->
+                <!-- pemasukan bulan ini -->
                 <article class="card card-elevated nb-shadow-lg">
                     <header class="card-header">
                         <h2 class="font-headline text-title-md">Pemasukan Bulan Ini</h2>
@@ -234,7 +248,7 @@ mysqli_stmt_close($stmt);
                     </div>
                 </article>
 
-                <!-- Pengeluaran Bulan Ini -->
+                <!-- pengeluaran bulan ini + persen dari budget -->
                 <article class="card card-elevated nb-shadow-lg">
                     <header class="card-header">
                         <h2 class="font-headline text-title-md">Pengeluaran Bulan Ini</h2>
@@ -249,10 +263,9 @@ mysqli_stmt_close($stmt);
                 </article>
             </section>
 
-            <!-- Main Bento Grid: CSS Bar Chart + Latest Financial Tip -->
             <main class="bento-grid">
 
-                <!-- Left 7 Cols: Pure CSS Bar Chart Comparison -->
+                <!-- grafik batang, dibuat pakai CSS saja tanpa library -->
                 <section aria-label="Grafik pemasukan dan pengeluaran bulan ini"
                     class="bento-chart card card-chart nb-shadow-lg">
                     <header class="chart-header">
@@ -269,6 +282,7 @@ mysqli_stmt_close($stmt);
                     </header>
 
                     <div class="chart-bars">
+                        <!-- panjang bar diatur lewat width (persen) dari PHP -->
                         <div class="bar-group">
                             <div class="bar-label-row">
                                 <span class="font-headline text-title-md">Pemasukan</span>
@@ -296,7 +310,7 @@ mysqli_stmt_close($stmt);
                     </footer>
                 </section>
 
-                <!-- Right 5 Cols: Latest Financial Tip -->
+                <!-- tips keuangan terbaru -->
                 <article class="bento-tip card card-tip nb-shadow-lg">
                     <header class="card-header">
                         <span class="badge-primary font-label text-label-sm uppercase">TIPS KEUANGAN TERBARU</span>
@@ -308,11 +322,13 @@ mysqli_stmt_close($stmt);
 
                     <div class="tip-body">
                         <?php if ($tipTerbaru): ?>
+                            <!-- nl2br supaya enter di teks jadi baris baru -->
                             <h2 class="font-headline text-headline-md"><?= htmlspecialchars($tipTerbaru['judul'], ENT_QUOTES, 'UTF-8') ?></h2>
                             <p class="font-body text-body-md text-pretty">
                                 <?= nl2br(htmlspecialchars($tipTerbaru['konten'], ENT_QUOTES, 'UTF-8')) ?>
                             </p>
                         <?php else: ?>
+                            <!-- kalau belum ada tips di database -->
                             <h2 class="font-headline text-headline-md">Belum ada tips keuangan</h2>
                             <p class="font-body text-body-md text-pretty">
                                 Tips keuangan terbaru dari Administrator akan muncul di sini setelah dipublikasikan.
@@ -332,7 +348,7 @@ mysqli_stmt_close($stmt);
         </div>
     </div>
 
-    <!-- Global Toast Notification Stack -->
+    <!-- tempat toast notifikasi, diisi oleh app.js -->
     <div id="nb-toast-stack" class="hidden toast-stack"></div>
 
     <script src="../assets/app.js"></script>
