@@ -1,5 +1,6 @@
 <?php
 require_once '../config.php';
+// hanya mahasiswa yang login yang boleh masuk
 cek_login('mahasiswa');
 
 $user_id = $_SESSION['user_id'];
@@ -7,8 +8,11 @@ $user_id = $_SESSION['user_id'];
 $nama_bulan = [1 => 'Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni',
                'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
 
+// periode diambil dari URL (GET), kalau kosong pakai bulan & tahun sekarang
 $bulan = isset($_GET['bulan']) ? (int) $_GET['bulan'] : (int) date('n');
 $tahun = isset($_GET['tahun']) ? (int) $_GET['tahun'] : (int) date('Y');
+
+// validasi, jaga-jaga kalau URL diubah manual
 if ($bulan < 1 || $bulan > 12) {
     $bulan = (int) date('n');
 }
@@ -16,6 +20,7 @@ if ($tahun < 2000 || $tahun > 2100) {
     $tahun = (int) date('Y');
 }
 
+// total pemasukan & pengeluaran pada periode yang dipilih
 $stmt = mysqli_prepare(
     $koneksi,
     "SELECT
@@ -33,6 +38,7 @@ $total_masuk  = (float) $ringkasan['masuk'];
 $total_keluar = (float) $ringkasan['keluar'];
 $saldo_periode = $total_masuk - $total_keluar;
 
+// daftar transaksi periode tsb, JOIN ke kategori untuk ambil nama kategori
 $stmt = mysqli_prepare(
     $koneksi,
     "SELECT t.tanggal, t.jenis, t.nominal, t.catatan, k.nama_kategori
@@ -67,7 +73,7 @@ mysqli_stmt_close($stmt);
     <div class="page-shell nb-grid-bg">
         <div class="page-container">
 
-            <!-- Top Navigation Bar (Shared Shell, hidden on print) -->
+            <!-- navbar atas, class no-print supaya tidak ikut tercetak -->
             <header class="no-print top-header nb-shadow-lg">
                 <a href="dashboard.php" class="brand-link">
                     <div class="brand-icon nb-shadow-sm">
@@ -99,7 +105,7 @@ mysqli_stmt_close($stmt);
                 </nav>
 
                 <div class="header-actions">
-                    <!-- Notification Bell + Popover -->
+                    <!-- lonceng notifikasi, fungsi toggle ada di app.js -->
                     <div class="relative-wrap">
                         <button type="button"
                             onclick="window.__nbToggle && window.__nbToggle('nb-notif-popover')"
@@ -140,10 +146,12 @@ mysqli_stmt_close($stmt);
                 </div>
             </header>
 
-            <!-- Filter & Print Toolbar (hidden on print) -->
+            <!-- filter periode + tombol cetak -->
             <section class="no-print print-toolbar nb-shadow-lg">
+                <!-- form GET, nilainya dibaca lagi lewat $_GET di atas -->
                 <form method="get" action="laporan.php" class="period-form">
                     <label for="bulan" class="font-label text-label-lg">Periode:</label>
+                    <!-- dropdown bulan dari array $nama_bulan, bulan terpilih diberi selected -->
                     <select id="bulan" name="bulan" required class="toolbar-control nb-shadow-sm font-body text-body-md">
                         <?php foreach ($nama_bulan as $no => $nama): ?>
                             <option value="<?= $no ?>" <?= $no === $bulan ? 'selected' : '' ?>><?= $nama ?></option>
@@ -156,6 +164,7 @@ mysqli_stmt_close($stmt);
                     </button>
                 </form>
 
+                <!-- window.print() buka dialog cetak, bisa langsung simpan sebagai PDF -->
                 <button type="button" onclick="window.print()"
                     class="btn btn--primary nb-shadow nb-press font-label text-label-lg">
                     <span class="material-symbols-outlined icon-18" aria-hidden="true">print</span>
@@ -163,9 +172,9 @@ mysqli_stmt_close($stmt);
                 </button>
             </section>
 
-            <!-- Printable Report Sheet -->
+            <!-- lembar laporan (bagian ini yang tercetak) -->
             <main class="report-sheet nb-shadow-lg">
-                <!-- Kop Laporan -->
+                <!-- kop laporan -->
                 <header class="report-header">
                     <div class="report-title-col">
                         <span class="font-label text-label-sm uppercase text-muted">SISTEM KEUANGAN MAHASISWA</span>
@@ -178,7 +187,7 @@ mysqli_stmt_close($stmt);
                     </div>
                 </header>
 
-                <!-- Ringkasan Periode -->
+                <!-- ringkasan periode -->
                 <section aria-label="Ringkasan periode" class="summary-grid">
                     <div class="summary-box">
                         <span class="font-label text-label-sm uppercase text-muted">TOTAL PEMASUKAN</span>
@@ -194,7 +203,7 @@ mysqli_stmt_close($stmt);
                     </div>
                 </section>
 
-                <!-- Rincian Transaksi -->
+                <!-- tabel rincian transaksi -->
                 <section aria-label="Rincian transaksi" class="report-details">
                     <h2 class="font-headline text-headline-md">Rincian Transaksi</h2>
 
@@ -211,6 +220,7 @@ mysqli_stmt_close($stmt);
                                 </tr>
                             </thead>
                             <tbody>
+                                <!-- kalau kosong tampilkan pesan, kalau ada di-loop per baris -->
                                 <?php if (count($daftar_transaksi) === 0): ?>
                                     <tr>
                                         <td colspan="6" class="empty-cell">
@@ -224,15 +234,18 @@ mysqli_stmt_close($stmt);
                                             <td class="tabular-nums"><span class="font-body text-body-md"><?= date('d-m-Y', strtotime($t['tanggal'])) ?></span></td>
                                             <td><span class="font-body text-body-md"><?= htmlspecialchars($t['nama_kategori'], ENT_QUOTES, 'UTF-8') ?></span></td>
                                             <td>
+                                                <!-- warna badge beda untuk pemasukan dan pengeluaran -->
                                                 <span class="badge-status font-label text-label-sm uppercase <?= $t['jenis'] === 'pemasukan' ? 'bg-secondary' : 'bg-warning' ?>">
                                                     <?= htmlspecialchars(ucfirst($t['jenis']), ENT_QUOTES, 'UTF-8') ?>
                                                 </span>
                                             </td>
                                             <td class="text-right tabular-nums">
+                                                <!-- tanda + untuk pemasukan, - untuk pengeluaran -->
                                                 <span class="font-body text-body-md" style="font-weight: 700;">
                                                     <?= ($t['jenis'] === 'pemasukan' ? '+ ' : '- ') . format_rupiah($t['nominal']) ?>
                                                 </span>
                                             </td>
+                                            <!-- catatan kosong diganti "-" -->
                                             <td><span class="font-body text-body-md text-muted"><?= htmlspecialchars($t['catatan'] ?? '-', ENT_QUOTES, 'UTF-8') ?></span></td>
                                         </tr>
                                     <?php endforeach; ?>
@@ -246,7 +259,7 @@ mysqli_stmt_close($stmt);
         </div>
     </div>
 
-    <!-- Global Toast Notification Stack -->
+    <!-- tempat toast notifikasi, diisi oleh app.js -->
     <div id="nb-toast-stack" class="hidden toast-stack"></div>
 
     <script src="../assets/app.js"></script>
