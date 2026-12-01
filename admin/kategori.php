@@ -1,18 +1,30 @@
 <?php
+// Sambungkan ke file konfigurasi database dan fungsi bantuan
 require_once '../config.php';
+
+
+// Cek apakah yang buka halaman ini benar-benar admin
 cek_login('admin');
 
+// Siapkan variabel kosong untuk menampung pesan notifikasi dan data yang mau diedit
 $pesan = '';
 $edit  = null;
 
+
+// Jalankan proses di bawah ini kalau ada tombol form yang ditekan (metode POST)
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // 1. Proses tambah kategori baru
     if (isset($_POST['tambah'])) {
         $nama  = trim($_POST['nama_kategori']);
         $jenis = $_POST['jenis'] ?? '';
+
+         // Validasi: pastikan nama tidak kosong dan jenisnya sesuai pilihan
         if ($nama === '' || !in_array($jenis, ['pemasukan', 'pengeluaran'])) {
             $pesan = 'Data tidak valid.';
         } else {
+
+           // Simpan kategori baru ke database
             $stmt = mysqli_prepare($koneksi, "INSERT INTO kategori (nama_kategori, jenis) VALUES (?, ?)");
             mysqli_stmt_bind_param($stmt, "ss", $nama, $jenis);
             mysqli_stmt_execute($stmt);
@@ -21,13 +33,18 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // 2. Proses simpan perubahan (edit) kategori yang sudah ada
     if (isset($_POST['ubah'])) {
         $id    = (int) $_POST['id'];
         $nama  = trim($_POST['nama_kategori']);
         $jenis = $_POST['jenis'] ?? '';
+
+        // Validasi data input sebelum diubah
         if ($nama === '' || !in_array($jenis, ['pemasukan', 'pengeluaran'])) {
             $pesan = 'Data tidak valid.';
         } else {
+
+            // Perbarui nama dan jenis kategori berdasarkan ID-nya
             $stmt = mysqli_prepare($koneksi, "UPDATE kategori SET nama_kategori = ?, jenis = ? WHERE id = ?");
             mysqli_stmt_bind_param($stmt, "ssi", $nama, $jenis, $id);
             mysqli_stmt_execute($stmt);
@@ -36,9 +53,12 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // 3. Proses hapus kategori
     if (isset($_POST['hapus'])) {
         $id = (int) $_POST['id'];
         try {
+
+            // Hapus kategori berdasarkan ID Nya
             $stmt = mysqli_prepare($koneksi, "DELETE FROM kategori WHERE id = ?");
             mysqli_stmt_bind_param($stmt, "i", $id);
             if (mysqli_stmt_execute($stmt)) {
@@ -48,11 +68,13 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             }
             mysqli_stmt_close($stmt);
         } catch (mysqli_sql_exception $e) {
+            // Tangani error jika kategori masih dipakai di tabel transaksi
             $pesan = 'Kategori tidak bisa dihapus karena masih dipakai.';
         }
     }
 }
 
+// jika ada parameter edit di URL, ambil data kategori yang mau diedit
 if (isset($_GET['edit'])) {
     $id = (int) $_GET['edit'];
     $stmt = mysqli_prepare($koneksi, "SELECT id, nama_kategori, jenis FROM kategori WHERE id = ?");
@@ -62,6 +84,7 @@ if (isset($_GET['edit'])) {
     mysqli_stmt_close($stmt);
 }
 
+// Ambil semua kategori dari database untuk ditampilan ditabel
 $stmt = mysqli_prepare($koneksi, "SELECT id, nama_kategori, jenis FROM kategori ORDER BY jenis, nama_kategori");
 mysqli_stmt_execute($stmt);
 $hasil = mysqli_stmt_get_result($stmt);
@@ -75,12 +98,14 @@ mysqli_stmt_close($stmt);
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Kategori - Sistem Keuangan Mahasiswa</title>
+    <!-- Ambil jenis huruf (font) dan ikon dari Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
         rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
         rel="stylesheet">
+        <!-- Sambungkan ke file desain tampilan (CSS) -->
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 
@@ -90,6 +115,7 @@ mysqli_stmt_close($stmt);
 
             <!-- Top Navigation Bar (Admin Shared Shell) -->
             <header class="top-header nb-shadow-lg">
+                  <!-- Logo dan Nama Website di Pojok Kiri -->
                 <a href="dashboard.php" class="brand-link">
                     <div class="brand-icon brand-icon--admin nb-shadow-sm">
                         <span class="material-symbols-outlined icon-22" aria-hidden="true">admin_panel_settings</span>
@@ -100,6 +126,7 @@ mysqli_stmt_close($stmt);
                     </div>
                 </a>
 
+                 <!-- Pilihan Menu Halaman Admin -->
                 <nav aria-label="Navigasi admin" class="main-nav">
                     <a href="dashboard.php" class="nav-link font-label text-label-lg">
                         <span class="font-label text-label-lg">Dashboard</span>
@@ -116,6 +143,7 @@ mysqli_stmt_close($stmt);
                     </a>
                 </nav>
 
+                 <!-- Tombol Notifikasi dan Tombol Keluar (Logout) di Pojok Kanan -->
                 <div class="header-actions">
                     <!-- Notification Bell + Popover -->
                     <div class="relative-wrap">
@@ -151,6 +179,7 @@ mysqli_stmt_close($stmt);
                         </div>
                     </div>
 
+                    <!-- Tombol Logout untuk keluar akun admin -->
                     <a href="../logout.php" class="btn btn--card nb-shadow nb-press font-label text-label-lg">
                         <span class="material-symbols-outlined icon-18" aria-hidden="true">logout</span>
                         <span class="font-label text-label-lg">Logout</span>
@@ -158,12 +187,14 @@ mysqli_stmt_close($stmt);
                 </div>
             </header>
 
+            <!-- Bagian Judul Halaman dan Kotak Pesan Notifikasi (Berhasil / Gagal) -->
             <div class="page-header-row">
                 <div class="page-title-col">
                     <h1 class="font-display text-display-responsive">Kelola Master Kategori</h1>
                     <p class="font-body text-body-md text-muted">Daftar kategori transaksi yang digunakan mahasiswa untuk mencatat pemasukan dan pengeluaran.</p>
                 </div>
 
+                <!-- Tampilkan kotak pemberitahuan jika ada pesan dari proses tambah/ubah/hapus -->
                 <?php if ($pesan !== ''): ?>
                     <div role="status" class="feedback-banner toast-fixed <?= strpos($pesan, 'berhasil') !== false ? 'bg-secondary' : (strpos($pesan, 'tidak bisa') !== false ? 'bg-warning' : 'bg-error') ?> nb-shadow-sm flex">
                         <span class="material-symbols-outlined icon-18" aria-hidden="true">info</span>

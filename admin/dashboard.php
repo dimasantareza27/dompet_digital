@@ -1,7 +1,11 @@
 <?php
+// Sambungkan ke file konfigurasi database dan fungsi bantuan
+
 require_once '../config.php';
+// Cek apakah yang buka halaman ini benar-benar admin (kalau bukan, tendang ke halaman login)
 cek_login('admin');
 
+// Hitung total mahasiswa, berapa yang aktif, dan berapa yang nonaktif dari database
 $stmt = mysqli_prepare($koneksi, "
     SELECT
         COUNT(*) AS total,
@@ -13,6 +17,7 @@ $stmt = mysqli_prepare($koneksi, "
 mysqli_stmt_execute($stmt);
 $mhs = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
+// Hitung ada berapa banyak total transaksi di seluruh sistem
 $stmt = mysqli_prepare($koneksi, "SELECT COUNT(*) AS total FROM transaksi");
 mysqli_stmt_execute($stmt);
 $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
@@ -24,12 +29,14 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - Sistem Keuangan Mahasiswa</title>
+    <!-- Ambil jenis huruf (font) dan ikon dari Google Fonts -->
     <link
         href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&amp;family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Mono:wght@400;700&amp;display=swap"
         rel="stylesheet">
     <link
         href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block"
-        rel="stylesheet">
+        rel="stylesheet">   
+    <!-- Sambungkan ke file desain tampilan (CSS) -->    
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 
@@ -37,8 +44,9 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
     <div class="page-shell nb-grid-bg">
         <div class="page-container">
 
-            <!-- Top Navigation Bar (Admin Shared Shell) -->
+            <!-- Bagian header / menu navigasi paling atas -->
             <header class="top-header nb-shadow-lg">
+                <!-- Logo dan Nama Website di Pojok Kiri -->
                 <a href="dashboard.php" class="brand-link">
                     <div class="brand-icon brand-icon--admin nb-shadow-sm">
                         <span class="material-symbols-outlined icon-22" aria-hidden="true">admin_panel_settings</span>
@@ -49,6 +57,7 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                     </div>
                 </a>
 
+                 <!-- Pilihan Menu Halaman Admin -->
                 <nav aria-label="Navigasi admin" class="main-nav">
                     <a href="dashboard.php" aria-current="page"
                         class="nav-link nav-link--active font-label text-label-lg">
@@ -65,8 +74,9 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                     </a>
                 </nav>
 
+                  <!-- Tombol Notifikasi dan Tombol Keluar (Logout) di Pojok Kanan -->
                 <div class="header-actions">
-                    <!-- Notification Bell + Popover -->
+                    <!-- ikon lonceng notifikasi dan kotak pesannya -->
                     <div class="relative-wrap">
                         <button type="button"
                             onclick="window.__nbToggle && window.__nbToggle('nb-notif-popover')"
@@ -100,6 +110,7 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                         </div>
                     </div>
 
+                    <!-- Tombol Logout untuk Keluar Akun -->
                     <a href="../logout.php" class="btn btn--card nb-shadow nb-press font-label text-label-lg">
                         <span class="material-symbols-outlined icon-18" aria-hidden="true">logout</span>
                         <span class="font-label text-label-lg">Logout</span>
@@ -107,7 +118,7 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                 </div>
             </header>
 
-            <!-- Greeting & Privacy Banner -->
+             <!-- Bagian Judul Halaman, Sapaan Admin, dan Info Privasi -->
             <section class="greeting-section">
                 <div class="greeting-row">
                     <div class="greeting-title">
@@ -117,9 +128,11 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                                 fill="#00C2CB" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"></path>
                         </svg>
                     </div>
+                     <!-- Tampilkan nama admin yang sedang login secara aman -->
                     <p class="font-headline text-headline-md text-muted">Halo, <?= htmlspecialchars($_SESSION['nama'] ?? 'Administrator', ENT_QUOTES, 'UTF-8') ?></p>
                 </div>
 
+                <!-- Kotak Info bahwa Admin Tidak Bisa Melihat Saldo Pribadi Mahasiswa -->
                 <div role="status" class="privacy-banner nb-shadow">
                     <span class="material-symbols-outlined icon-22 shrink-0" aria-hidden="true">visibility_off</span>
                     <p class="font-label text-label-lg">
@@ -129,7 +142,7 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                 </div>
             </section>
 
-            <!-- 4 Global Anonymous KPI Cards -->
+             <!-- Bagian 4 Kotak Angka Statistik Utama -->
             <section aria-label="Statistik sistem" class="kpi-grid-4">
                 <!-- Total Mahasiswa -->
                 <article class="card card-elevated nb-shadow-lg">

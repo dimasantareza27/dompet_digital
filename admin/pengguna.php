@@ -7,6 +7,7 @@ $pesan = '';
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $id = (int) $_POST['id'];
 
+    // 1. Proses ubah status akun (jika 'aktif' diubah jadi 'nonaktif', dan sebaliknya)
     if (isset($_POST['ubah_status'])) {
         $stmt = mysqli_prepare($koneksi,
             "UPDATE pengguna
@@ -18,7 +19,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         $pesan = 'Status akun berhasil diubah.';
     }
 
+    // 2. Proses reset kata sandi (password) mahasiswa kembali ke 'mahasiswa123'
     if (isset($_POST['reset_password'])) {
+        // Acak (enkripsi) kata sandi default agar aman tersimpan di database
         $hash = password_hash('mahasiswa123', PASSWORD_DEFAULT);
         $stmt = mysqli_prepare($koneksi,
             "UPDATE pengguna SET password = ? WHERE id = ? AND role = 'mahasiswa'");
@@ -29,6 +32,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+// Ambil semua data akun dengan role 'mahasiswa', diurutkan dari yang terbaru mendaftar
 $stmt = mysqli_prepare($koneksi,
     "SELECT id, nama, email, status, created_at
     FROM pengguna
@@ -71,6 +75,7 @@ mysqli_stmt_close($stmt);
                     </div>
                 </a>
 
+                <!-- pilihan menu halaman admin -->
                 <nav aria-label="Navigasi admin" class="main-nav">
                     <a href="dashboard.php" class="nav-link font-label text-label-lg">
                         <span class="font-label text-label-lg">Dashboard</span>
@@ -87,6 +92,7 @@ mysqli_stmt_close($stmt);
                     </a>
                 </nav>
 
+                <!-- tombol notifikasi dan tombol keluar dipojok kanan atas -->
                 <div class="header-actions">
                     <!-- Notification Bell + Popover -->
                     <div class="relative-wrap">
@@ -122,6 +128,7 @@ mysqli_stmt_close($stmt);
                         </div>
                     </div>
 
+                    <!-- tombol logout untuk keluar akun -->
                     <a href="../logout.php" class="btn btn--card nb-shadow nb-press font-label text-label-lg">
                         <span class="material-symbols-outlined icon-18" aria-hidden="true">logout</span>
                         <span class="font-label text-label-lg">Logout</span>
@@ -129,7 +136,7 @@ mysqli_stmt_close($stmt);
                 </div>
             </header>
 
-            <!-- Page Header + Feedback Banner -->
+            <!-- bagian judul halaman dan kotak pesan notifikasi -->
             <div class="page-header-row">
                 <div class="page-title-col">
                     <h1 class="font-display text-display-responsive">Manajemen Pengguna</h1>
@@ -138,6 +145,7 @@ mysqli_stmt_close($stmt);
                     </p>
                 </div>
 
+                <!-- Tampilkan kotak notifikasi jika ada pesan dari proses ubah status atau reset passwoard -->
                 <?php if ($pesan !== ''): ?>
                     <div role="status" class="feedback-banner toast-fixed nb-shadow-sm flex">
                         <span class="material-symbols-outlined icon-18" aria-hidden="true">check_circle</span>

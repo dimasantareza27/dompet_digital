@@ -7,12 +7,16 @@ $edit  = null;
 
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
+    // proses tambah, ubah, atau hapus tips keuangan
     if (isset($_POST['tambah'])) {
         $judul  = trim($_POST['judul']);
         $konten = trim($_POST['konten']);
+
+        // validasi input: judul dan konten tidak boleh kosong
         if ($judul === '' || $konten === '') {
             $pesan = 'Judul dan konten wajib diisi.';
         } else {
+            // simpan tips baru ke tabel tips_keuangan di database
             $stmt = mysqli_prepare($koneksi, "INSERT INTO tips_keuangan (judul, konten) VALUES (?, ?)");
             mysqli_stmt_bind_param($stmt, "ss", $judul, $konten);
             mysqli_stmt_execute($stmt);
@@ -21,13 +25,17 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // proses simpan perubahan (edit) tips yang sudah ada
     if (isset($_POST['ubah'])) {
         $id     = (int) $_POST['id'];
         $judul  = trim($_POST['judul']);
         $konten = trim($_POST['konten']);
+
+        // validasi sebelum menyimpan perubahan
         if ($judul === '' || $konten === '') {
             $pesan = 'Judul dan konten wajib diisi.';
         } else {
+            // perbarui judul dan dn isi tips brdasarkan ID nya
             $stmt = mysqli_prepare($koneksi, "UPDATE tips_keuangan SET judul = ?, konten = ? WHERE id = ?");
             mysqli_stmt_bind_param($stmt, "ssi", $judul, $konten, $id);
             mysqli_stmt_execute($stmt);
@@ -36,6 +44,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         }
     }
 
+    // proses hapus tips keuangan
     if (isset($_POST['hapus'])) {
         $id = (int) $_POST['id'];
         $stmt = mysqli_prepare($koneksi, "DELETE FROM tips_keuangan WHERE id = ?");
@@ -46,6 +55,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
+
+// Ambil data 1 tips kalau admin menekan tombol "Ubah" di tabel
 if (isset($_GET['edit'])) {
     $id = (int) $_GET['edit'];
     $stmt = mysqli_prepare($koneksi, "SELECT id, judul, konten FROM tips_keuangan WHERE id = ?");
@@ -55,6 +66,7 @@ if (isset($_GET['edit'])) {
     mysqli_stmt_close($stmt);
 }
 
+// Ambil semua daftar tips untuk ditampilkan di tabel sebelah kanan (diurutkan dari yang paling baru)
 $stmt = mysqli_prepare($koneksi, "SELECT id, judul, konten, created_at FROM tips_keuangan ORDER BY created_at DESC, id DESC");
 mysqli_stmt_execute($stmt);
 $hasil = mysqli_stmt_get_result($stmt);
