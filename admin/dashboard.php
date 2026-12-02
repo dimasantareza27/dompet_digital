@@ -14,6 +14,7 @@ $stmt = mysqli_prepare($koneksi, "
     FROM pengguna
     WHERE role = 'mahasiswa'
 ");
+// Jalankan query dan ambil hasilnya sebagai array asosiatif
 mysqli_stmt_execute($stmt);
 $mhs = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 
@@ -26,6 +27,7 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
 <html lang="id">
 
 <head>
+    <!-- Pengaturan karakter dan tampilan responsif di layar HP maupun desktop -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Dashboard Admin - Sistem Keuangan Mahasiswa</title>
@@ -59,6 +61,7 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
 
                  <!-- Pilihan Menu Halaman Admin -->
                 <nav aria-label="Navigasi admin" class="main-nav">
+                    <!-- Menu Dashboard ditandai aktif karena sedang berada di halaman ini -->
                     <a href="dashboard.php" aria-current="page"
                         class="nav-link nav-link--active font-label text-label-lg">
                         <span class="font-label text-label-lg">Dashboard</span>
@@ -123,6 +126,7 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                 <div class="greeting-row">
                     <div class="greeting-title">
                         <h1 class="font-display text-display-responsive">Dashboard Admin</h1>
+                        <!-- Hiasan ikon bintang -->
                         <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
                             <path d="M16 2L19.5 12.5L30 16L19.5 19.5L16 30L12.5 19.5L2 16L12.5 12.5L16 2Z"
                                 fill="#00C2CB" stroke="#000000" stroke-width="2.2" stroke-linejoin="round"></path>
@@ -197,8 +201,9 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                 </article>
             </section>
 
-            <!-- Quick Admin Navigation Bento Row -->
+            <!-- Kartu pintasan menuju fitur manajemen admin -->
             <main class="nav-bento-grid">
+                <!-- Pintasan ke halaman Manajemen Pengguna -->
                 <a href="pengguna.php" class="card card-elevated nb-shadow-lg nb-press">
                     <div class="nav-card-head">
                         <h2 class="font-headline text-headline-md">Manajemen Pengguna</h2>
@@ -209,6 +214,7 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                     </p>
                 </a>
 
+                <!-- Pintasan ke halaman Master Kategori -->
                 <a href="kategori.php" class="card card-beige nb-shadow-lg nb-press">
                     <div class="nav-card-head">
                         <h2 class="font-headline text-headline-md">Master Kategori</h2>
@@ -219,6 +225,7 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
                     </p>
                 </a>
 
+                <!-- Pintasan ke halaman Tips Keuangan -->
                 <a href="tips.php" class="card card-tertiary nb-shadow-lg nb-press">
                     <div class="nav-card-head">
                         <h2 class="font-headline text-headline-md">Tips Keuangan</h2>
@@ -233,10 +240,14 @@ $total_transaksi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt))['total'];
         </div>
     </div>
 
-    <!-- Global Toast Notification Stack -->
+    <!-- Wadah notifikasi toast global -->
     <div id="nb-toast-stack" class="hidden toast-stack"></div>
 
+    <!-- Memuat file JavaScript pendukung -->
     <script src="../assets/app.js"></script>
 </body>
 
 </html>
+```[cite: 10]
+
+Kalau sudah siap untuk file berikutnya, silakan kirimkan satu per satu ya.

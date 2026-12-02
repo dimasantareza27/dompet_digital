@@ -16,7 +16,9 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 1. Proses tambah kategori baru
     if (isset($_POST['tambah'])) {
+        // Ambil nama kategori dan hapus spasi berlebih di awal/akhir
         $nama  = trim($_POST['nama_kategori']);
+        // Ambil jenis kategori (pemasukan atau pengeluaran)
         $jenis = $_POST['jenis'] ?? '';
 
          // Validasi: pastikan nama tidak kosong dan jenisnya sesuai pilihan
@@ -35,8 +37,11 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 2. Proses simpan perubahan (edit) kategori yang sudah ada
     if (isset($_POST['ubah'])) {
+        // Ambil ID kategori dan ubah menjadi angka bulat
         $id    = (int) $_POST['id'];
+        // Ambil nama kategori baru dan hapus spasi berlebih di awal/akhir
         $nama  = trim($_POST['nama_kategori']);
+        // Ambil jenis kategori baru
         $jenis = $_POST['jenis'] ?? '';
 
         // Validasi data input sebelum diubah
@@ -55,6 +60,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
     // 3. Proses hapus kategori
     if (isset($_POST['hapus'])) {
+        // Ambil ID kategori yang ingin dihapus
         $id = (int) $_POST['id'];
         try {
 
@@ -95,6 +101,7 @@ mysqli_stmt_close($stmt);
 <html lang="id">
 
 <head>
+    <!-- Pengaturan karakter dan tampilan responsif di layar HP maupun desktop -->
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Kelola Kategori - Sistem Keuangan Mahasiswa</title>
@@ -134,6 +141,7 @@ mysqli_stmt_close($stmt);
                     <a href="pengguna.php" class="nav-link font-label text-label-lg">
                         <span class="font-label text-label-lg">Pengguna</span>
                     </a>
+                    <!-- Menu Kategori ditandai aktif karena sedang berada di halaman ini -->
                     <a href="kategori.php" aria-current="page"
                         class="nav-link nav-link--active font-label text-label-lg">
                         <span class="font-label text-label-lg">Kategori</span>
@@ -147,6 +155,7 @@ mysqli_stmt_close($stmt);
                 <div class="header-actions">
                     <!-- Notification Bell + Popover -->
                     <div class="relative-wrap">
+                        <!-- Tombol buka/tutup kotak notifikasi -->
                         <button type="button"
                             onclick="window.__nbToggle && window.__nbToggle('nb-notif-popover')"
                             aria-label="Notifications" class="icon-btn nb-shadow-sm nb-press">
@@ -154,6 +163,7 @@ mysqli_stmt_close($stmt);
                             <span id="nb-bell-badge"
                                 class="bell-badge font-label text-label-sm tabular-nums">1</span>
                         </button>
+                        <!-- Kotak daftar notifikasi -->
                         <div id="nb-notif-popover" class="hidden notif-popover nb-shadow">
                             <header class="notif-header">
                                 <span class="font-headline text-title-md">Notifikasi</span>
@@ -172,6 +182,7 @@ mysqli_stmt_close($stmt);
                                             <span class="font-headline text-title-md">Master Kategori</span>
                                             <span class="js-nb-unread unread-dot"></span>
                                         </div>
+                                        <!-- Tampilkan jumlah total kategori yang tersedia -->
                                         <span class="font-label text-label-sm uppercase text-muted">Total <?= count($daftar_kategori) ?> Kategori Tersedia</span>
                                     </div>
                                 </li>
@@ -209,14 +220,18 @@ mysqli_stmt_close($stmt);
                 <!-- Form Card -->
                 <section class="col-lg-4 panel-card nb-shadow-lg">
                     <header class="panel-header-lime">
+                        <!-- Judul form berubah sesuai mode tambah atau ubah -->
                         <h2 class="font-headline text-headline-md"><?= $edit ? 'Ubah Kategori' : 'Tambah Kategori' ?></h2>
                     </header>
 
+                    <!-- Form kirim data kategori ke kategori.php -->
                     <form method="post" action="kategori.php" class="panel-form">
+                        <!-- Kirim ID kategori secara tersembunyi saat sedang mengubah data -->
                         <?php if ($edit): ?>
                             <input type="hidden" name="id" value="<?= (int) $edit['id'] ?>">
                         <?php endif; ?>
 
+                        <!-- Input nama kategori -->
                         <div class="form-field">
                             <label for="nama_kategori" class="font-label text-label-lg">Nama Kategori</label>
                             <input id="nama_kategori" name="nama_kategori" type="text" maxlength="100"
@@ -225,6 +240,7 @@ mysqli_stmt_close($stmt);
                                 class="form-control nb-shadow-sm font-body text-body-md">
                         </div>
 
+                        <!-- Pilihan jenis kategori: pemasukan atau pengeluaran -->
                         <div class="form-field">
                             <label for="jenis" class="font-label text-label-lg">Jenis</label>
                             <select id="jenis" name="jenis" class="form-control nb-shadow-sm font-body text-body-md">
@@ -233,18 +249,21 @@ mysqli_stmt_close($stmt);
                             </select>
                         </div>
 
+                        <!-- Tombol simpan perubahan atau tambah kategori baru -->
                         <button type="submit" name="<?= $edit ? 'ubah' : 'tambah' ?>"
                             class="mt-2 btn btn--full btn--primary nb-shadow nb-press font-label text-label-lg">
                             <span class="material-symbols-outlined icon-18" aria-hidden="true"><?= $edit ? 'save' : 'add' ?></span>
                             <span class="font-label text-label-lg"><?= $edit ? 'Simpan Perubahan' : 'Tambah Kategori' ?></span>
                         </button>
 
+                        <!-- Tombol batal edit hanya muncul saat mode ubah aktif -->
                         <?php if ($edit): ?>
                             <a href="kategori.php" class="btn btn--full btn--card nb-shadow-sm nb-press font-label text-label-lg" style="margin-top: 8px;">
                                 Batal Edit
                             </a>
                         <?php endif; ?>
 
+                        <!-- Catatan informasi terkait penghapusan kategori -->
                         <div class="lock-note">
                             <span class="material-symbols-outlined icon-18 shrink-0" aria-hidden="true">lock</span>
                             <p class="font-body text-body-md text-muted">Kategori yang masih dipakai transaksi mahasiswa tidak dapat dihapus.</p>
@@ -270,6 +289,7 @@ mysqli_stmt_close($stmt);
                                 </tr>
                             </thead>
                             <tbody>
+                                <!-- Jika belum ada data kategori, tampilkan pesan kosong -->
                                 <?php if (count($daftar_kategori) === 0): ?>
                                     <tr>
                                         <td colspan="4" class="empty-cell">
@@ -277,15 +297,20 @@ mysqli_stmt_close($stmt);
                                         </td>
                                     </tr>
                                 <?php else: ?>
+                                    <!-- Tampilkan setiap baris data kategori -->
                                     <?php foreach ($daftar_kategori as $i => $row): ?>
                                         <tr>
+                                            <!-- Nomor urut baris -->
                                             <td class="tabular-nums"><span class="font-body text-body-md"><?= $i + 1 ?></span></td>
+                                            <!-- Nama kategori -->
                                             <td><span class="font-body text-body-md" style="font-weight: 600;"><?= htmlspecialchars($row['nama_kategori'], ENT_QUOTES, 'UTF-8') ?></span></td>
+                                            <!-- Badge jenis kategori -->
                                             <td>
                                                 <span role="status" class="badge-status <?= $row['jenis'] === 'pemasukan' ? 'bg-secondary' : 'bg-warning' ?> font-label text-label-sm uppercase">
                                                     <?= htmlspecialchars(ucfirst($row['jenis']), ENT_QUOTES, 'UTF-8') ?>
                                                 </span>
                                             </td>
+                                            <!-- Tombol Ubah dan Hapus untuk tiap baris kategori -->
                                             <td class="text-right">
                                                 <div style="display: inline-flex; gap: 8px;">
                                                     <a href="kategori.php?edit=<?= (int) $row['id'] ?>" class="btn btn--card nb-shadow-sm nb-press font-label text-label-sm" style="min-height: 36px; padding: 4px 10px;">
@@ -316,6 +341,7 @@ mysqli_stmt_close($stmt);
     <!-- Global Toast Notification Stack -->
     <div id="nb-toast-stack" class="hidden toast-stack"></div>
 
+    <!-- Memuat file JavaScript pendukung -->
     <script src="../assets/app.js"></script>
 </body>
 
