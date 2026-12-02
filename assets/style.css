@@ -1,26 +1,25 @@
-/* warna, font sama radius ada di sini. mau ganti warna tema tinggal ubah kode hex di bawah */
 :root {
-    --primary: #FFD000;  /* kuning, warna utama (tombol) */
+    --primary: #FFD000;
     --on-primary: #000000;
-    --electric-lime: #D9FF00;  /* lime */
+    --electric-lime: #D9FF00;
     --on-electric-lime: #000000;
-    --secondary: #00C2CB;  /* tosca */
+    --secondary: #00C2CB;
     --on-secondary: #000000;
-    --tertiary: #FF5A1F;  /* oranye */
+    --tertiary: #FF5A1F;
     --on-tertiary: #000000;
-    --error: #FF00FF;  /* magenta, buat hapus/error */
+    --error: #FF00FF;
     --on-error: #000000;
     --success: #00C2CB;
     --on-success: #000000;
     --warning: #FFD000;
     --on-warning: #000000;
-    --outline: #000000;  /* warna border semua komponen */
-    --light-surface: #FAFAFA;  /* warna background halaman */
-    --light-surface-beige: #F5F5DC;  /* krem */
-    --light-surface-card: #FFFFFF;  /* warna card */
-    --light-surface-inverse: #000000;  /* hitam (header tabel, menu aktif) */
-    --light-on-surface: #000000;  /* warna teks */
-    --light-on-surface-muted: #353024;  /* teks abu */
+    --outline: #000000;
+    --light-surface: #FAFAFA;
+    --light-surface-beige: #F5F5DC;
+    --light-surface-card: #FFFFFF;
+    --light-surface-inverse: #000000;
+    --light-on-surface: #000000;
+    --light-on-surface-muted: #353024;
     --light-on-surface-inverse: #FFFFFF;
 
     --font-display: "Space Grotesk", sans-serif;
@@ -41,14 +40,12 @@
     --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
 }
 
-/* reset */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
-/* body: background sama font isi */
 body {
     margin: 0;
     background-color: var(--light-surface);
@@ -97,7 +94,6 @@ hr {
     margin: 0;
 }
 
-/* icon. ukurannya lewat class icon-16 sampai icon-32 */
 /* Icons */
 .material-symbols-outlined,
 .material-symbols-rounded,
@@ -138,7 +134,6 @@ hr {
     font-size: 32px;
 }
 
-/* shadow sama efek tombol */
 /* Neo-Brutalist Surface & Elevation Utilities */
 .nb-grid-bg {
     background-image:
@@ -147,7 +142,6 @@ hr {
     background-size: 24px 24px;
 }
 
-/* bayangan hitam. 4px 4px = geser kanan dan bawah, ubah angkanya buat tebal/tipis */
 .nb-shadow {
     box-shadow: 4px 4px 0px #000000;
 }
@@ -164,19 +158,16 @@ hr {
     transition: transform 100ms ease-out, box-shadow 100ms ease-out;
 }
 
-/* pas di hover tombol naik dikit */
 .nb-press:hover:not(:disabled) {
     transform: translate(-1px, -1px);
     box-shadow: 5px 5px 0px #000000;
 }
 
-/* pas diklik tombol turun */
 .nb-press:active:not(:disabled) {
     transform: translate(2px, 2px);
     box-shadow: 2px 2px 0px #000000;
 }
 
-/* font. mau ganti ukuran teks ubah font-size di class text-... */
 /* Typography Tokens */
 .font-display {
     font-family: var(--font-display);
@@ -209,7 +200,6 @@ hr {
     font-weight: 700;
 }
 
-/* judul card/modal */
 .text-headline-md {
     font-size: 20px;
     line-height: 26px;
@@ -224,7 +214,6 @@ hr {
     font-weight: 700;
 }
 
-/* teks isi */
 .text-body-md {
     font-size: 14px;
     line-height: 20px;
@@ -282,7 +271,6 @@ hr {
     margin-top: 8px;
 }
 
-/* warna */
 /* Color Helpers */
 .bg-secondary {
     background-color: var(--secondary);
@@ -311,14 +299,12 @@ hr {
     color: var(--on-error);
 }
 
-/* layout */
 /* Layout Shell */
 .page-shell {
     min-height: 1024px;
     padding: 24px 16px;
 }
 
-/* max-width = lebar maksimal konten, gap = jarak antar bagian */
 .page-container {
     max-width: 80rem;
     margin: 0 auto;
@@ -327,9 +313,7 @@ hr {
     gap: 24px;
 }
 
-/* NAVBAR */
 /* Top Navigation Bar */
-/* kotak header paling atas */
 .top-header {
     background-color: var(--light-surface-card);
     border: 2px solid var(--outline);
@@ -354,7 +338,6 @@ hr {
     box-shadow: 0 0 0 2px var(--outline);
 }
 
-/* logo */
 .brand-icon {
     width: 40px;
     height: 40px;
@@ -377,7 +360,6 @@ hr {
     flex-direction: column;
 }
 
-/* wadah menu */
 .main-nav {
     display: flex;
     flex-wrap: wrap;
@@ -401,7 +383,6 @@ hr {
     background-color: var(--light-surface-card);
 }
 
-/* menu yang lagi dibuka, warna hitam */
 .nav-link--active {
     background-color: var(--light-surface-inverse);
     color: var(--light-on-surface-inverse);
@@ -439,7 +420,6 @@ hr {
     color: var(--on-electric-lime);
 }
 
-/* tanda merah di lonceng. di dashboard isinya ! dan cuma muncul kalau pengeluaran sudah 80% atau lebih */
 .bell-badge {
     position: absolute;
     top: -6px;
@@ -455,9 +435,7 @@ hr {
     justify-content: center;
 }
 
-/* notifikasi sama dropdown */
 /* Popovers & Dropdowns */
-/* kotak notif. width = lebarnya */
 .notif-popover {
     position: absolute;
     right: 0;
@@ -534,7 +512,6 @@ hr {
     gap: 8px;
 }
 
-/* titik merah belum dibaca */
 .unread-dot {
     width: 10px;
     height: 10px;
@@ -556,7 +533,6 @@ hr {
     background-color: var(--electric-lime);
 }
 
-/* menu profil */
 .context-menu {
     position: absolute;
     right: 0;
@@ -601,9 +577,7 @@ hr {
     background-color: var(--error);
 }
 
-/* BUTTON */
 /* Buttons */
-/* tombol dasar. min-height = tinggi, padding = jarak teks ke tepi, border-radius = lengkungan sudut */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -629,7 +603,6 @@ hr {
     color: var(--light-on-surface);
 }
 
-/* tombol kuning. ganti background-color kalau mau ganti warna */
 .btn--primary {
     padding: 10px 20px;
     background-color: var(--primary);
@@ -642,7 +615,6 @@ hr {
     color: var(--on-electric-lime);
 }
 
-/* tombol merah */
 .btn--error {
     padding: 8px 20px;
     background-color: var(--error);
@@ -661,7 +633,6 @@ hr {
     justify-content: center;
 }
 
-/* banner */
 /* Greeting & Privacy Banner */
 .greeting-section {
     display: flex;
@@ -713,7 +684,6 @@ hr {
     border-radius: var(--radius-sm);
 }
 
-/* CARD */
 /* KPI Grids & Cards */
 .kpi-grid,
 .kpi-grid-4 {
@@ -723,7 +693,6 @@ hr {
     align-items: stretch;
 }
 
-/* card. padding = jarak isi ke tepi, border-radius = sudut */
 .card {
     height: 100%;
     border: 2px solid var(--outline);
@@ -805,7 +774,6 @@ hr {
     gap: 4px;
 }
 
-/* dashboard */
 /* Dashboard Bento & Bar Chart */
 .bento-grid {
     display: grid;
@@ -860,7 +828,6 @@ hr {
     gap: 8px;
 }
 
-/* tempat bar. height = tinggi bar */
 .bar-track {
     width: 100%;
     height: 36px;
@@ -870,7 +837,6 @@ hr {
     overflow: hidden;
 }
 
-/* isi bar, lebarnya (persen) dari php lewat style width */
 .bar-fill {
     height: 100%;
 }
@@ -899,7 +865,6 @@ hr {
     gap: 12px;
 }
 
-/* menu admin */
 /* Admin Quick Nav Bento */
 .nav-bento-grid {
     display: grid;
@@ -914,7 +879,6 @@ hr {
     justify-content: space-between;
 }
 
-/* panel sama form */
 /* Panel Cards, Forms & Split Grids */
 .panel-card {
     background-color: var(--light-surface-card);
@@ -994,7 +958,6 @@ hr {
     gap: 6px;
 }
 
-/* input. min-height = tinggi input */
 .form-control,
 .form-input {
     width: 100%;
@@ -1054,7 +1017,6 @@ hr {
     gap: 10px;
 }
 
-/* filter sama search */
 /* Filter & Search Inputs */
 .filter-bar {
     display: flex;
@@ -1098,7 +1060,6 @@ hr {
     border-radius: var(--radius-default);
 }
 
-/* anggaran */
 /* Budget Realization */
 .rules-box {
     padding: 16px;
@@ -1178,7 +1139,6 @@ hr {
     justify-content: space-between;
 }
 
-/* tempat progress bar. height = tinggi */
 .progress-track {
     width: 100%;
     height: 40px;
@@ -1188,13 +1148,11 @@ hr {
     overflow: hidden;
 }
 
-/* isi progress, lebar dan warnanya dari php lewat style inline */
 .progress-fill {
     height: 100%;
     transition: all var(--duration-surface-enter) var(--ease-surface-enter);
 }
 
-/* kalau data kosong */
 /* Empty State */
 .empty-state-card {
     background-color: var(--light-surface-card);
@@ -1209,7 +1167,6 @@ hr {
     text-align: center;
 }
 
-/* TABEL */
 /* Tables */
 .table-wrap {
     width: 100%;
@@ -1229,7 +1186,6 @@ hr {
     border-collapse: collapse;
 }
 
-/* header tabel, background hitam teks putih */
 .tx-table thead,
 .data-table thead,
 .report-table thead {
@@ -1253,7 +1209,6 @@ hr {
     border-top: 2px solid var(--outline);
 }
 
-/* padding = jarak isi sel tabel */
 .tx-table td,
 .data-table td {
     padding: 14px 20px;
@@ -1274,7 +1229,6 @@ hr {
     text-align: center;
 }
 
-/* laporan */
 /* Report / Print */
 .print-toolbar {
     background-color: var(--light-surface-beige);
@@ -1349,9 +1303,7 @@ hr {
     gap: 12px;
 }
 
-/* MODAL */
 /* Modal */
-/* background gelap, awalnya disembunyiin (display none) */
 .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1363,12 +1315,10 @@ hr {
     padding: 16px;
 }
 
-/* muncul kalau ada class flex (ditambah dari js) */
 .modal-backdrop.flex {
     display: flex;
 }
 
-/* kotak modal. max-width = lebar */
 .modal-dialog {
     width: 100%;
     max-width: 28rem;
@@ -1420,7 +1370,6 @@ hr {
     gap: 12px;
 }
 
-/* drawer */
 /* Slide-Over Drawer */
 .drawer-backdrop {
     position: fixed;
@@ -1430,7 +1379,6 @@ hr {
     justify-content: flex-end;
 }
 
-/* panel drawer. max-width = lebar */
 .drawer-panel {
     width: 100%;
     max-width: 28rem;
@@ -1470,9 +1418,7 @@ hr {
     gap: 12px;
 }
 
-/* toast */
 /* Toast Stack */
-/* posisi toast. bottom sama right = jarak dari pojok */
 .toast-stack {
     position: fixed;
     bottom: 24px;
@@ -1489,7 +1435,6 @@ hr {
     transition: opacity 250ms ease, transform 250ms ease;
 }
 
-/* toast dari php (pesan sukses/error), hilang sendiri setelah 3 detik lewat js */
 .toast-fixed {
     position: fixed;
     right: 24px;
@@ -1533,7 +1478,6 @@ hr {
     border-radius: var(--radius-default);
 }
 
-/* hp */
 @media (max-width: 480px) {
     .toast-fixed {
         right: 16px;
@@ -1553,7 +1497,6 @@ hr {
     justify-content: center;
 }
 
-/* LOGIN / REGISTER */
 /* Auth Pages (Login & Register) */
 .auth-shell {
     min-height: 1024px;
@@ -1564,7 +1507,6 @@ hr {
     padding: 24px;
 }
 
-/* max-width = lebar kartu login */
 .auth-container {
     width: 100%;
     max-width: 28rem;
@@ -1692,7 +1634,6 @@ hr {
     padding-right: 48px;
 }
 
-/* tombol mata password */
 .toggle-pwd-btn {
     position: absolute;
     right: 8px;
@@ -1771,7 +1712,6 @@ hr {
     gap: 12px;
 }
 
-/* hidden harus di paling bawah biar nggak ketimpa */
 /* Visibility Utilities (after component classes so .hidden always wins) */
 .flex {
     display: flex;
@@ -1781,9 +1721,7 @@ hr {
     display: none !important;
 }
 
-/* RESPONSIVE, aturan beda per ukuran layar */
 /* Responsive Breakpoints */
-/* 640px ke atas */
 @media (min-width: 640px) {
     .page-shell {
         padding-left: 24px;
@@ -1819,7 +1757,6 @@ hr {
     }
 }
 
-/* 768px ke atas */
 @media (min-width: 768px) {
 
     .kpi-grid,
@@ -1850,7 +1787,6 @@ hr {
     }
 }
 
-/* 1024px ke atas, desktop */
 @media (min-width: 1024px) {
     .page-shell {
         padding-left: 32px;
@@ -1886,7 +1822,6 @@ hr {
     }
 }
 
-/* pas diprint */
 /* Print Rules */
 @media print {
     .no-print {
