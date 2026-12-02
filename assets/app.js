@@ -1,5 +1,8 @@
+// script buat popover, modal, drawer, toast, filter dll
+// semua dibungkus function biar variabelnya nggak bentrok
 (function () {
-    /* Global UI Overlay & Menu Helpers */
+    // Global UI Overlay & Menu Helpers
+    // popover/menu: buka tutup. yang lain ditutup dulu biar cuma satu yang kebuka
     window.__nbToggle = function (id) {
         ['nb-notif-popover', 'nb-context-menu'].forEach(function (other) {
             if (other !== id) {
@@ -11,6 +14,7 @@
         if (el) el.classList.toggle('hidden');
     };
 
+    // tandai semua notif udah dibaca (titik merah hilang, angka lonceng jadi 0)
     window.__nbMarkAllRead = function () {
         document.querySelectorAll('.js-nb-unread').forEach(function (d) {
             d.classList.add('hidden');
@@ -19,6 +23,7 @@
         if (b) b.textContent = '0';
     };
 
+    // buka modal
     window.__nbOpenModal = function () {
         var m = document.getElementById('nb-confirm-modal');
         var c = document.getElementById('nb-context-menu');
@@ -29,6 +34,7 @@
         }
     };
 
+    // tutup modal
     window.__nbCloseModal = function () {
         var m = document.getElementById('nb-confirm-modal');
         if (m) {
@@ -38,6 +44,7 @@
         document.body.style.overflow = '';
     };
 
+    // modal konfirmasi, pengganti confirm() bawaan browser
     var confirmationModal = null;
     var confirmationAction = null;
 
@@ -48,20 +55,21 @@
         confirmationModal.id = 'nb-confirm-modal';
         confirmationModal.className = 'hidden modal-backdrop';
         confirmationModal.setAttribute('role', 'presentation');
+        // isi html modal, teks judul sama tombol bisa diganti di sini
         confirmationModal.innerHTML =
             '<div data-component-id="modal-destructive" data-component-type="modal" data-component-variant="destructive" role="dialog" aria-modal="true" aria-labelledby="nb-confirm-title" class="modal-dialog nb-shadow-lg">' +
                 '<div class="modal-body">' +
                     '<div class="modal-icon"><span class="material-symbols-outlined icon-24" aria-hidden="true">warning</span></div>' +
                     '<div class="modal-text">' +
-                        '<h3 id="nb-confirm-title" class="font-headline text-headline-md">Konfirmasi Tindakan</h3>' +
+                        '<h3 id="nb-confirm-title" class="font-headline text-headline-md">Konfirmasi Tindakan</h3>' +  // judul modal
                         '<p id="nb-confirm-message" class="font-body text-body-md text-muted"></p>' +
                     '</div>' +
                 '</div>' +
                 '<div class="modal-actions">' +
-                    '<button type="button" id="nb-confirm-cancel" class="btn btn--card nb-shadow nb-press font-label text-label-lg">Batal</button>' +
+                    '<button type="button" id="nb-confirm-cancel" class="btn btn--card nb-shadow nb-press font-label text-label-lg">Batal</button>' +  // teks tombol batal
                     '<button type="button" id="nb-confirm-accept" class="btn btn--error nb-shadow nb-press font-label text-label-lg">' +
                         '<span class="material-symbols-outlined icon-18" aria-hidden="true">delete_forever</span>' +
-                        '<span class="font-label text-label-lg">Lanjutkan</span>' +
+                        '<span class="font-label text-label-lg">Lanjutkan</span>' +  // teks tombol lanjut
                     '</button>' +
                 '</div>' +
             '</div>';
@@ -82,6 +90,7 @@
             if (event.target === confirmationModal) window.__nbCloseModal();
         });
 
+        // tekan Esc buat nutup
         document.addEventListener('keydown', function (event) {
             if (event.key === 'Escape' && confirmationModal && confirmationModal.classList.contains('flex')) {
                 window.__nbCloseModal();
@@ -91,6 +100,7 @@
         return confirmationModal;
     }
 
+    // munculin konfirmasi. action jalan kalau user klik lanjutkan
     window.__nbConfirm = function (message, action) {
         var modal = ensureConfirmationModal();
         var messageElement = document.getElementById('nb-confirm-message');
@@ -108,6 +118,7 @@
         return textarea.value;
     }
 
+    // popup kalau ada field wajib yang belum diisi
     var requiredFieldsModal = null;
     var firstMissingField = null;
 
@@ -150,12 +161,12 @@
                     '<div class="modal-body">' +
                         '<div class="modal-icon modal-icon--warning"><span class="material-symbols-outlined icon-24" aria-hidden="true">warning</span></div>' +
                         '<div class="modal-text">' +
-                            '<h3 id="nb-required-fields-title" class="font-headline text-headline-md">Bidang wajib belum diisi</h3>' +
+                            '<h3 id="nb-required-fields-title" class="font-headline text-headline-md">Bidang wajib belum diisi</h3>' +  // judul popup
                             '<p id="nb-required-fields-message" class="font-body text-body-md text-muted"></p>' +
                         '</div>' +
                     '</div>' +
                     '<div class="modal-actions">' +
-                        '<button type="button" id="nb-required-fields-close" class="btn btn--primary nb-shadow nb-press font-label text-label-lg">Mengerti</button>' +
+                        '<button type="button" id="nb-required-fields-close" class="btn btn--primary nb-shadow nb-press font-label text-label-lg">Mengerti</button>' +  // teks tombol
                     '</div>' +
                 '</div>';
             document.body.appendChild(requiredFieldsModal);
@@ -184,6 +195,7 @@
         }, 0);
     }
 
+    // ganti pesan bawaan browser pakai popup di atas
     document.addEventListener('invalid', function (event) {
         var field = event.target;
         if (!field.validity || !field.validity.valueMissing) return;
@@ -191,6 +203,7 @@
         showRequiredFieldsModal(field);
     }, true);
 
+    // cari tombol/link yang pakai confirm() di onclick, diganti modal kita. dipakai di tombol Hapus (transaksi dan tabungan)
     document.querySelectorAll('[onclick]').forEach(function (element) {
         var onclick = element.getAttribute('onclick') || '';
         if (!/\bconfirm\s*\(/.test(onclick)) return;
@@ -225,6 +238,7 @@
         });
     });
 
+    // buka drawer (panel dari kanan)
     window.__nbOpenDrawer = function () {
         var d = document.getElementById('nb-slide-drawer');
         var c = document.getElementById('nb-context-menu');
@@ -235,6 +249,7 @@
         }
     };
 
+    // tutup drawer
     window.__nbCloseDrawer = function () {
         var d = document.getElementById('nb-slide-drawer');
         if (d) {
@@ -243,18 +258,21 @@
         }
     };
 
+    // toast: hilang otomatis
     function scheduleToastDismissal(toast) {
         window.setTimeout(function () {
             if (!toast.isConnected) return;
             toast.classList.add('toast-dismiss');
             window.setTimeout(function () {
                 toast.remove();
-            }, 250);
-        }, 3000);
+            }, 250);  // tunggu animasi 250 ms, samain sama css toast
+        }, 3000);  // toast hilang setelah 3 detik (3000 ms), ganti angkanya kalau mau lebih lama
     }
 
+    // toast pesan dari php (class toast-fixed) langsung dijadwalkan hilang
     document.querySelectorAll('.toast-fixed').forEach(scheduleToastDismissal);
 
+    // bikin toast baru. variant: 'error' merah, 'warning' kuning, selain itu tosca
     window.__nbToast = function (variant, msg) {
         var stack = document.getElementById('nb-toast-stack');
         if (!stack) return;
@@ -273,7 +291,10 @@
         scheduleToastDismissal(item);
     };
 
-    /* Page-Specific Helpers (guarded by element existence) */
+    // Page-Specific Helpers (guarded by element existence)
+    // filter tabel berdasarkan data-jenis di tiap baris
+    // catatan: di transaksi.php id select-nya 'filter_jenis' (pakai underscore), beda sama 'filter-jenis' di sini
+    // jadi bagian ini belum jalan, filter yang kepakai sekarang dari php lewat GET
     var filterJenis = document.getElementById('filter-jenis');
     var txTbody = document.getElementById('tx-tbody');
     if (filterJenis && txTbody) {
@@ -286,6 +307,7 @@
         });
     }
 
+    // search user di tabel. id-nya nggak ada di 5 halaman mahasiswa, mungkin buat halaman admin
     var searchUser = document.getElementById('search-user');
     var userTbody = document.getElementById('user-tbody');
     if (searchUser && userTbody) {
@@ -297,6 +319,7 @@
         });
     }
 
+    // tombol lihat/sembunyiin password. id-nya nggak ada di 5 halaman mahasiswa, mungkin buat halaman login
     var togglePwdBtn = document.getElementById('toggle-password');
     var passwordInput = document.getElementById('password');
     if (togglePwdBtn && passwordInput) {
