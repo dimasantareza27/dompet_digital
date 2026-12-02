@@ -1,10 +1,14 @@
 <?php
+// Memuat konfigurasi aplikasi, termasuk koneksi database dan fungsi pendukung.
 require_once '../config.php';
+// Memastikan halaman hanya dapat diakses oleh pengguna dengan peran mahasiswa.
 cek_login('mahasiswa');
 
+// Mengambil ID pengguna yang sedang login dari session.
 $userId = (int) $_SESSION['user_id'];
 $bulanIni = (int) date('n');
 $tahunIni = (int) date('Y');
+// Daftar nama bulan dalam bahasa Indonesia berdasarkan nomor bulan.
 $namaBulan = [
     1 => 'Januari',
     2 => 'Februari',
@@ -19,12 +23,14 @@ $namaBulan = [
     11 => 'November',
     12 => 'Desember',
 ];
+// Menentukan tanggal awal bulan ini sebagai batas awal perhitungan transaksi.
 $awalBulan = date('Y-m-01');
 $awalBulanBerikutnya = date('Y-m-01', strtotime('+1 month', strtotime($awalBulan)));
 $batasForm = '';
 $pesan = '';
 $error = '';
 
+// Menentukan pesan sukses yang dapat ditampilkan berdasarkan status pada URL.
 $pesanValid = [
     'tersimpan' => 'Budget bulan ini berhasil disimpan.',
 ];
@@ -33,6 +39,7 @@ if (is_string($statusQuery) && isset($pesanValid[$statusQuery])) {
     $pesan = $pesanValid[$statusQuery];
 }
 
+// Memproses data ketika formulir budget dikirim menggunakan metode POST.
 if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $batasInput = $_POST['batas_nominal'] ?? '';
     if (!is_string($batasInput)) {
@@ -97,6 +104,7 @@ mysqli_stmt_execute($stmt);
 $anggaran = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 mysqli_stmt_close($stmt);
 
+// Mengambil batas budget dari database; jika belum ada, nilainya ditetapkan menjadi 0.
 $batasAnggaran = $anggaran ? (float) $anggaran['batas_nominal'] : 0;
 if ($_SERVER['REQUEST_METHOD'] !== 'POST' && $anggaran) {
     $batasForm = (string) $anggaran['batas_nominal'];
@@ -116,7 +124,9 @@ mysqli_stmt_execute($stmt);
 $realisasi = mysqli_fetch_assoc(mysqli_stmt_get_result($stmt));
 mysqli_stmt_close($stmt);
 
+// Mengambil total pengeluaran bulan berjalan dari hasil query database.
 $totalPengeluaran = (float) $realisasi['total_pengeluaran'];
+// Menghitung persentase penggunaan budget jika batas anggaran lebih dari 0.
 $persentase = $batasAnggaran > 0
     ? ($totalPengeluaran / $batasAnggaran) * 100
     : 0;
@@ -124,6 +134,7 @@ $persentaseTampil = round($persentase, 2);
 $lebarProgress = min(100, max(0, $persentaseTampil));
 $sisaBudget = $batasAnggaran - $totalPengeluaran;
 
+// Menentukan status dan warna indikator berdasarkan persentase penggunaan budget.
 if ($persentase >= 100) {
     $statusBudget = 'Melebihi Batas';
     $warnaProgress = '#dc3545';
@@ -138,9 +149,11 @@ if ($persentase >= 100) {
     $badgeClass = 'bg-secondary text-on-secondary';
 }
 ?>
+<!-- Bagian HTML dimulai untuk membangun tampilan halaman budget bulanan. -->
 <!DOCTYPE html>
 <html lang="id">
 
+    <!-- Mengatur metadata halaman, judul, font, ikon, dan file CSS. -->
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -154,6 +167,7 @@ if ($persentase >= 100) {
     <link rel="stylesheet" href="../assets/style.css">
 </head>
 
+    <!-- Seluruh elemen halaman yang terlihat oleh pengguna berada di dalam body. -->
 <body>
     <div class="page-shell nb-grid-bg">
         <div class="page-container">
