@@ -1,3 +1,4 @@
+/* Variabel global: warna, font, radius, dan durasi animasi disimpan di sini biar bisa dipakai ulang lewat var(--nama). Mau ganti warna tema cukup ubah di sini. */
 :root {
     --primary: #FFD000;
     --on-primary: #000000;
@@ -40,12 +41,14 @@
     --ease-surface-enter: cubic-bezier(0.2, 0, 0, 1);
 }
 
+/* Semua elemen pakai border-box supaya padding dan border tidak bikin lebar elemen membengkak. */
 *,
 *::before,
 *::after {
     box-sizing: border-box;
 }
 
+/* Gaya dasar seluruh halaman: warna latar, warna teks, dan font utama. */
 body {
     margin: 0;
     background-color: var(--light-surface);
@@ -55,10 +58,12 @@ body {
     -moz-osx-font-smoothing: grayscale;
 }
 
+/* Hilangkan margin bawaan browser di heading, paragraf, dan list. */
 h1,
 h2,
 h3,
 p,
+/* List dibuat polos, tanpa bullet dan tanpa padding. */
 ul {
     margin: 0;
 }
@@ -68,11 +73,13 @@ ul {
     list-style: none;
 }
 
+/* Link ikut warna teks di sekitarnya dan tidak bergaris bawah. */
 a {
     color: inherit;
     text-decoration: none;
 }
 
+/* Reset tampilan bawaan tombol supaya bisa kita desain sendiri. */
 button {
     font: inherit;
     color: inherit;
@@ -82,6 +89,7 @@ button {
     cursor: pointer;
 }
 
+/* Input, select, dan textarea ikut font dan warna dari induknya. */
 input,
 select,
 textarea {
@@ -89,12 +97,14 @@ textarea {
     color: inherit;
 }
 
+/* Reset garis pemisah bawaan. */
 hr {
     border: 0;
     margin: 0;
 }
 
 /* Icons */
+/* Pengaturan ikon Material Symbols: ukurannya 1em dan sejajar dengan teks di sebelahnya. */
 .material-symbols-outlined,
 .material-symbols-rounded,
 .material-symbols-sharp,
@@ -110,6 +120,7 @@ hr {
     vertical-align: middle;
 }
 
+/* Pilihan ukuran ikon, dari 16px sampai 32px. Dipakai bareng class ikon, contohnya "material-symbols-outlined icon-18". */
 .icon-16 {
     font-size: 16px;
 }
@@ -135,6 +146,7 @@ hr {
 }
 
 /* Neo-Brutalist Surface & Elevation Utilities */
+/* Latar kotak-kotak tipis (24px) untuk kesan neo-brutalist. */
 .nb-grid-bg {
     background-image:
         linear-gradient(to right, rgba(0, 0, 0, 0.05) 1px, transparent 1px),
@@ -142,6 +154,7 @@ hr {
     background-size: 24px 24px;
 }
 
+/* Bayangan tebal tanpa blur. Ada tiga ukuran: biasa (4px), lg (6px), dan sm (2px). */
 .nb-shadow {
     box-shadow: 4px 4px 0px #000000;
 }
@@ -154,6 +167,7 @@ hr {
     box-shadow: 2px 2px 0px #000000;
 }
 
+/* Efek tombol seperti ditekan: sedikit terangkat waktu di-hover, lalu masuk saat diklik. Tidak berlaku kalau tombolnya disabled. */
 .nb-press {
     transition: transform 100ms ease-out, box-shadow 100ms ease-out;
 }
@@ -169,6 +183,7 @@ hr {
 }
 
 /* Typography Tokens */
+/* Class untuk memilih jenis font sesuai variabel di :root. */
 .font-display {
     font-family: var(--font-display);
 }
@@ -185,6 +200,7 @@ hr {
     font-family: var(--font-label);
 }
 
+/* Ukuran teks yang dipakai di seluruh halaman, dari judul besar sampai label kecil. Khusus judul utama, ukurannya membesar di layar 640px ke atas. */
 .text-display-responsive,
 .text-display-lg-mobile {
     font-size: 30px;
@@ -235,10 +251,12 @@ hr {
     font-weight: 700;
 }
 
+/* Lebar angka dibuat seragam supaya deretan nominal rupiah rapi dan sejajar. */
 .tabular-nums {
     font-variant-numeric: tabular-nums;
 }
 
+/* Class bantu kecil: huruf kapital, line-height rapat, warna teks redup, rata kanan, dan sebagainya. */
 .uppercase {
     text-transform: uppercase;
 }
@@ -272,6 +290,7 @@ hr {
 }
 
 /* Color Helpers */
+/* Warna status: bg-secondary untuk aman, bg-warning untuk peringatan, bg-error untuk melebihi batas. Dipakai di badge budget. */
 .bg-secondary {
     background-color: var(--secondary);
     color: var(--on-secondary);
@@ -287,6 +306,7 @@ hr {
     color: var(--on-error);
 }
 
+/* Warna teks yang tetap terbaca di atas latar status tadi. */
 .text-on-secondary {
     color: var(--on-secondary);
 }
@@ -300,11 +320,13 @@ hr {
 }
 
 /* Layout Shell */
+/* Pembungkus terluar halaman, mengatur tinggi minimal dan jarak ke tepi layar. */
 .page-shell {
     min-height: 1024px;
     padding: 24px 16px;
 }
 
+/* Wadah konten utama: lebar maksimal 80rem, di tengah layar, dan antar bagian diberi jarak 24px. */
 .page-container {
     max-width: 80rem;
     margin: 0 auto;
@@ -314,6 +336,7 @@ hr {
 }
 
 /* Top Navigation Bar */
+/* Bar navigasi di atas berbentuk kartu putih. flex-wrap membuat isinya turun ke baris bawah kalau layar sempit. */
 .top-header {
     background-color: var(--light-surface-card);
     border: 2px solid var(--outline);
@@ -326,6 +349,7 @@ hr {
     gap: 16px;
 }
 
+/* Logo dan nama aplikasi (KEUANGAN.MHS) yang bisa diklik. */
 .brand-link {
     display: flex;
     align-items: center;
@@ -333,11 +357,13 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Garis fokus saat link dipilih pakai keyboard. */
 .brand-link:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px var(--outline);
 }
 
+/* Kotak ikon logo warna lime. Versi --admin warnanya oranye. */
 .brand-icon {
     width: 40px;
     height: 40px;
@@ -355,11 +381,13 @@ hr {
     color: var(--on-tertiary);
 }
 
+/* Nama aplikasi di atas, subjudul di bawahnya. */
 .brand-text {
     display: flex;
     flex-direction: column;
 }
 
+/* Menu utama berbentuk pil dengan latar beige. */
 .main-nav {
     display: flex;
     flex-wrap: wrap;
@@ -371,6 +399,7 @@ hr {
     padding: 6px;
 }
 
+/* Tiap item menu. Perubahan warnanya dibuat halus lewat transisi. */
 .nav-link {
     padding: 6px 16px;
     border-radius: var(--radius-full);
@@ -379,10 +408,12 @@ hr {
         color var(--duration-state-change) var(--ease-state-change);
 }
 
+/* Tampilan item menu waktu kursor di atasnya. */
 .nav-link:hover {
     background-color: var(--light-surface-card);
 }
 
+/* Item menu untuk halaman yang sedang dibuka: latar hitam, teks putih. */
 .nav-link--active {
     background-color: var(--light-surface-inverse);
     color: var(--light-on-surface-inverse);
@@ -392,6 +423,7 @@ hr {
     background-color: var(--light-surface-inverse);
 }
 
+/* Area tombol di sisi kanan header, seperti tombol Keluar. */
 .header-actions {
     display: flex;
     align-items: center;
@@ -399,10 +431,12 @@ hr {
     position: relative;
 }
 
+/* Pembungkus yang jadi patokan posisi untuk elemen melayang di dalamnya, misalnya popover. */
 .relative-wrap {
     position: relative;
 }
 
+/* Tombol ikon berbentuk kotak 44x44. Versi --lime berwarna lime. */
 .icon-btn {
     position: relative;
     width: 44px;
@@ -420,6 +454,7 @@ hr {
     color: var(--on-electric-lime);
 }
 
+/* Lencana kecil di pojok kanan atas ikon lonceng notifikasi. */
 .bell-badge {
     position: absolute;
     top: -6px;
@@ -436,6 +471,7 @@ hr {
 }
 
 /* Popovers & Dropdowns */
+/* Kotak notifikasi yang muncul di bawah ikon lonceng. z-index 40 supaya tampil di atas konten lain. */
 .notif-popover {
     position: absolute;
     right: 0;
@@ -448,6 +484,7 @@ hr {
     overflow: hidden;
 }
 
+/* Bagian judul di kotak notifikasi. */
 .notif-header {
     padding: 12px 16px;
     background-color: var(--light-surface-beige);
@@ -458,6 +495,7 @@ hr {
     gap: 8px;
 }
 
+/* Tombol untuk menandai notifikasi sudah dibaca. */
 .mark-read-btn {
     padding: 2px 10px;
     background-color: var(--electric-lime);
@@ -466,11 +504,13 @@ hr {
     border-radius: var(--radius-full);
 }
 
+/* Daftar notifikasi, disusun dari atas ke bawah. */
 .notif-list {
     display: flex;
     flex-direction: column;
 }
 
+/* Satu baris notifikasi. */
 .notif-item {
     padding: 12px 16px;
     display: flex;
@@ -478,14 +518,17 @@ hr {
     gap: 12px;
 }
 
+/* Garis pemisah antar notifikasi, kecuali yang paling atas. */
 .notif-item+.notif-item {
     border-top: 2px solid var(--outline);
 }
 
+/* Latar berubah saat kursor di atas notifikasi. */
 .notif-item:hover {
     background-color: var(--light-surface-beige);
 }
 
+/* Lingkaran kecil berisi ikon di tiap notifikasi. */
 .notif-avatar {
     width: 32px;
     height: 32px;
@@ -497,6 +540,7 @@ hr {
     flex-shrink: 0;
 }
 
+/* Teks isi notifikasi. min-width 0 supaya teks panjang tidak merusak layout. */
 .notif-content {
     flex: 1 1 0%;
     min-width: 0;
@@ -505,6 +549,7 @@ hr {
     gap: 2px;
 }
 
+/* Baris judul notifikasi, lengkap dengan penanda belum dibaca. */
 .notif-title-row {
     display: flex;
     align-items: center;
@@ -512,6 +557,7 @@ hr {
     gap: 8px;
 }
 
+/* Titik kecil penanda notifikasi yang belum dibaca. */
 .unread-dot {
     width: 10px;
     height: 10px;
@@ -521,6 +567,7 @@ hr {
     flex-shrink: 0;
 }
 
+/* Tombol di bagian bawah kotak notifikasi, selebar kotaknya. */
 .notif-footer-btn {
     width: 100%;
     padding: 10px 16px;
@@ -529,10 +576,12 @@ hr {
     text-align: center;
 }
 
+/* Berubah jadi lime saat di-hover. */
 .notif-footer-btn:hover {
     background-color: var(--electric-lime);
 }
 
+/* Menu dropdown yang muncul di bawah tombol, tampilannya mirip kotak notifikasi. */
 .context-menu {
     position: absolute;
     right: 0;
@@ -548,6 +597,7 @@ hr {
     gap: 4px;
 }
 
+/* Satu pilihan di dalam menu dropdown. */
 .menu-item {
     width: 100%;
     padding: 8px 12px;
@@ -558,26 +608,31 @@ hr {
     text-align: left;
 }
 
+/* Latar pilihan menu berubah saat di-hover. */
 .menu-item:hover {
     background-color: var(--light-surface-beige);
 }
 
+/* Garis pemisah antar kelompok pilihan menu. */
 .menu-divider {
     margin: 4px 0;
     border-top: 2px solid var(--outline);
 }
 
+/* Pilihan menu yang berisiko (misalnya keluar), diberi warna error. */
 .menu-item--danger {
     background-color: var(--error);
     color: var(--on-error);
     border: 2px solid var(--outline);
 }
 
+/* Warnanya sengaja dibuat tetap saat di-hover. */
 .menu-item--danger:hover {
     background-color: var(--error);
 }
 
 /* Buttons */
+/* Tombol dasar. Tinggi minimal 44px supaya nyaman diketuk di HP. */
 .btn {
     display: inline-flex;
     align-items: center;
@@ -589,38 +644,45 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Garis fokus tombol untuk pengguna keyboard. */
 .btn:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px var(--outline);
 }
 
+/* Tombol selebar wadahnya, misalnya tombol Simpan Budget. */
 .btn--full {
     width: 100%;
 }
 
+/* Tombol putih biasa. */
 .btn--card {
     background-color: var(--light-surface-card);
     color: var(--light-on-surface);
 }
 
+/* Tombol utama berwarna kuning. */
 .btn--primary {
     padding: 10px 20px;
     background-color: var(--primary);
     color: var(--on-primary);
 }
 
+/* Tombol berwarna lime. */
 .btn--lime {
     padding: 8px 20px;
     background-color: var(--electric-lime);
     color: var(--on-electric-lime);
 }
 
+/* Tombol berwarna error, cocok untuk aksi berisiko seperti hapus. */
 .btn--error {
     padding: 8px 20px;
     background-color: var(--error);
     color: var(--on-error);
 }
 
+/* Tombol silang (X) kecil untuk menutup modal atau drawer. */
 .btn--sm-close {
     width: 36px;
     height: 36px;
@@ -634,12 +696,14 @@ hr {
 }
 
 /* Greeting & Privacy Banner */
+/* Bagian sapaan di dashboard. */
 .greeting-section {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
+/* Baris judul halaman: judul di kiri, badge di kanan. Kalau layar sempit, badge turun ke bawah. */
 .greeting-row,
 .page-title-row,
 .page-header-row {
@@ -650,18 +714,21 @@ hr {
     gap: 16px;
 }
 
+/* Judul sapaan dengan ikon di sebelahnya. */
 .greeting-title {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
+/* Judul dan subjudul halaman disusun atas-bawah. */
 .page-title-col {
     display: flex;
     flex-direction: column;
     gap: 4px;
 }
 
+/* Banner info privasi berwarna secondary. */
 .privacy-banner {
     padding: 16px;
     background-color: var(--secondary);
@@ -673,6 +740,7 @@ hr {
     gap: 12px;
 }
 
+/* Banner pesan dan toast transaksi. Bentuknya sama, warnanya (sukses, error, peringatan) diatur di bawah. */
 .feedback-banner,
 .tx-toast {
     align-items: center;
@@ -685,6 +753,7 @@ hr {
 }
 
 /* KPI Grids & Cards */
+/* Grid kartu ringkasan. Di HP 1 kolom, lalu jadi 3 atau 4 kolom di layar yang lebih lebar (lihat media query di bawah). */
 .kpi-grid,
 .kpi-grid-4 {
     display: grid;
@@ -693,6 +762,7 @@ hr {
     align-items: stretch;
 }
 
+/* Kartu dasar. Tingginya penuh supaya kartu dalam satu baris sama tinggi. */
 .card {
     height: 100%;
     border: 2px solid var(--outline);
@@ -703,24 +773,28 @@ hr {
     justify-content: space-between;
 }
 
+/* Kartu berlatar putih. */
 .card-elevated {
     background-color: var(--light-surface-card);
     color: var(--light-on-surface);
     gap: 16px;
 }
 
+/* Kartu berlatar beige. */
 .card-beige {
     background-color: var(--light-surface-beige);
     color: var(--light-on-surface);
     gap: 16px;
 }
 
+/* Kartu berlatar oranye sebagai aksen. */
 .card-tertiary {
     background-color: var(--tertiary);
     color: var(--on-tertiary);
     gap: 16px;
 }
 
+/* Bagian atas kartu, dipisah garis di bawahnya. */
 .card-header {
     display: flex;
     align-items: center;
@@ -730,6 +804,7 @@ hr {
     border-bottom: 2px solid var(--outline);
 }
 
+/* Badge status berwarna secondary. */
 .badge-status {
     display: inline-flex;
     align-items: center;
@@ -740,6 +815,7 @@ hr {
     border-radius: var(--radius-sm);
 }
 
+/* Badge berwarna kuning. */
 .badge-primary {
     padding: 2px 10px;
     background-color: var(--primary);
@@ -748,6 +824,7 @@ hr {
     border-radius: var(--radius-sm);
 }
 
+/* Badge beige. Dipakai untuk tulisan "1 BATAS TOTAL PER BULAN" di halaman budget. */
 .pill-badge-beige {
     padding: 4px 12px;
     background-color: var(--light-surface-beige);
@@ -755,6 +832,7 @@ hr {
     border-radius: var(--radius-sm);
 }
 
+/* Badge berisi angka, warna lime. */
 .badge-numeric {
     display: inline-flex;
     align-items: center;
@@ -768,6 +846,7 @@ hr {
     border-radius: var(--radius-sm);
 }
 
+/* Label dan angka di dalam kartu, disusun atas-bawah. */
 .card-metric {
     display: flex;
     flex-direction: column;
@@ -775,6 +854,7 @@ hr {
 }
 
 /* Dashboard Bento & Bar Chart */
+/* Grid dashboard: 1 kolom di HP dan 12 kolom di desktop (1024px ke atas). */
 .bento-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -782,17 +862,20 @@ hr {
     align-items: stretch;
 }
 
+/* Kartu grafik berlatar putih. */
 .card-chart {
     background-color: var(--light-surface-card);
     gap: 24px;
 }
 
+/* Kartu tips berlatar oranye. */
 .card-tip {
     background-color: var(--tertiary);
     color: var(--on-tertiary);
     gap: 20px;
 }
 
+/* Bagian judul kartu grafik. */
 .chart-header {
     display: flex;
     flex-wrap: wrap;
@@ -803,24 +886,28 @@ hr {
     border-bottom: 2px solid var(--outline);
 }
 
+/* Judul dan subjudul grafik, disusun atas-bawah. */
 .chart-title-group {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
+/* Wadah semua batang grafik. */
 .chart-bars {
     display: flex;
     flex-direction: column;
     gap: 24px;
 }
 
+/* Satu grup batang: label di atas, batangnya di bawah. */
 .bar-group {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
+/* Baris label batang: nama di kiri, nilainya di kanan. */
 .bar-label-row {
     display: flex;
     align-items: center;
@@ -828,6 +915,7 @@ hr {
     gap: 8px;
 }
 
+/* Jalur kosong tempat batang grafik terisi. overflow hidden supaya isinya tidak keluar dari kotak. */
 .bar-track {
     width: 100%;
     height: 36px;
@@ -837,10 +925,12 @@ hr {
     overflow: hidden;
 }
 
+/* Bagian batang yang terisi. Lebarnya diatur dari PHP lewat style inline. */
 .bar-fill {
     height: 100%;
 }
 
+/* Warna batang: secondary (pemasukan) dan tertiary (pengeluaran). */
 .bar-fill--secondary {
     background-color: var(--secondary);
 }
@@ -849,6 +939,7 @@ hr {
     background-color: var(--tertiary);
 }
 
+/* Bagian bawah kartu, dipisah garis di atasnya. */
 .card-footer {
     padding-top: 16px;
     border-top: 2px solid var(--outline);
@@ -859,6 +950,7 @@ hr {
     gap: 12px;
 }
 
+/* Isi teks kartu tips. */
 .tip-body {
     display: flex;
     flex-direction: column;
@@ -866,6 +958,7 @@ hr {
 }
 
 /* Admin Quick Nav Bento */
+/* Grid pintasan menu, dipakai di halaman admin. */
 .nav-bento-grid {
     display: grid;
     grid-template-columns: 1fr;
@@ -873,6 +966,7 @@ hr {
     align-items: stretch;
 }
 
+/* Bagian atas kartu pintasan menu. */
 .nav-card-head {
     display: flex;
     align-items: center;
@@ -880,6 +974,7 @@ hr {
 }
 
 /* Panel Cards, Forms & Split Grids */
+/* Panel putih untuk membungkus form atau konten. overflow hidden supaya header berwarna ikut sudut yang membulat. */
 .panel-card {
     background-color: var(--light-surface-card);
     border: 2px solid var(--outline);
@@ -887,6 +982,7 @@ hr {
     overflow: hidden;
 }
 
+/* Header panel dengan tiga pilihan warna: lime, oranye (tertiary), dan beige. Beige dipakai di form Atur Batas Pengeluaran. */
 .panel-header-lime {
     padding: 16px 24px;
     background-color: var(--electric-lime);
@@ -915,12 +1011,14 @@ hr {
     gap: 16px;
 }
 
+/* Judul yang sejajar dengan badge. */
 .title-with-badge {
     display: flex;
     align-items: center;
     gap: 10px;
 }
 
+/* Grid dua kolom: 1 kolom di HP, 12 kolom di desktop. budget-grid dipakai di halaman budget (form 5 kolom, realisasi 7 kolom). */
 .split-grid,
 .budget-grid {
     display: grid;
@@ -929,6 +1027,7 @@ hr {
     align-items: start;
 }
 
+/* Form di dalam panel, disusun atas-bawah. */
 .panel-form {
     padding: 24px;
     display: flex;
@@ -936,6 +1035,7 @@ hr {
     gap: 16px;
 }
 
+/* Form budget dengan jarak antar isian 20px. */
 .budget-form {
     padding: 24px;
     display: flex;
@@ -943,6 +1043,7 @@ hr {
     gap: 20px;
 }
 
+/* Form transaksi dan target tabungan. Di HP 1 kolom, di layar 768px ke atas jadi grid 12 kolom. */
 .tx-form,
 .target-form {
     padding: 24px;
@@ -952,12 +1053,14 @@ hr {
     align-items: end;
 }
 
+/* Satu isian form: label di atas, input di bawahnya. */
 .form-field {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
+/* Gaya input standar: selebar wadahnya, tinggi minimal 44px, dengan border tebal. */
 .form-control,
 .form-input {
     width: 100%;
@@ -969,6 +1072,7 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Input nominal budget. Mirip input biasa, tapi padding-nya lebih longgar. */
 .budget-input {
     width: 100%;
     min-height: 44px;
@@ -979,6 +1083,7 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Textarea yang ukurannya hanya bisa diubah ke atas-bawah. */
 .form-textarea {
     width: 100%;
     padding: 12px;
@@ -988,6 +1093,7 @@ hr {
     resize: vertical;
 }
 
+/* Tampilan semua input saat sedang diisi: ada bayangan dan garis tambahan supaya jelas. */
 .form-control:focus,
 .form-input:focus,
 .budget-input:focus,
@@ -999,6 +1105,7 @@ hr {
     box-shadow: 2px 2px 0px #000000, 0 0 0 2px var(--outline);
 }
 
+/* Baris tombol di bawah form, rata kanan. */
 .form-actions {
     display: flex;
     align-items: center;
@@ -1007,6 +1114,7 @@ hr {
     padding-top: 8px;
 }
 
+/* Kotak catatan, misalnya untuk memberi tahu bahwa data terkunci. */
 .lock-note {
     padding: 14px;
     background-color: var(--light-surface-beige);
@@ -1018,6 +1126,7 @@ hr {
 }
 
 /* Filter & Search Inputs */
+/* Baris untuk filter dan pencarian. */
 .filter-bar {
     display: flex;
     flex-wrap: wrap;
@@ -1025,6 +1134,7 @@ hr {
     gap: 12px;
 }
 
+/* Dropdown filter dan kontrol toolbar. */
 .filter-select,
 .toolbar-control {
     min-height: 44px;
@@ -1035,14 +1145,17 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Input tahun dengan lebar tetap. */
 .toolbar-control--year {
     width: 112px;
 }
 
+/* Pembungkus kolom pencarian, jadi patokan posisi ikon kaca pembesar. */
 .search-wrap {
     position: relative;
 }
 
+/* Ikon pencarian di dalam input. pointer-events none supaya klik tetap mengenai input. */
 .search-icon {
     position: absolute;
     left: 12px;
@@ -1052,6 +1165,7 @@ hr {
     pointer-events: none;
 }
 
+/* Kolom pencarian. Padding kiri disisakan 36px untuk tempat ikon. */
 .search-input {
     min-height: 44px;
     padding: 8px 16px 8px 36px;
@@ -1061,6 +1175,7 @@ hr {
 }
 
 /* Budget Realization */
+/* Kotak penjelasan aturan warna indikator di halaman budget. */
 .rules-box {
     padding: 16px;
     background-color: var(--light-surface-beige);
@@ -1071,6 +1186,7 @@ hr {
     gap: 8px;
 }
 
+/* Deretan chip aturan: di bawah 80% aman, 80 sampai 99% peringatan, 100% ke atas melebihi. */
 .rules-chips {
     display: flex;
     flex-wrap: wrap;
@@ -1078,12 +1194,14 @@ hr {
     gap: 8px;
 }
 
+/* Satu chip aturan. */
 .rule-chip {
     padding: 2px 8px;
     border: 2px solid var(--outline);
     border-radius: var(--radius-sm);
 }
 
+/* Kartu realisasi budget di sisi kanan halaman budget. */
 .realization-card {
     background-color: var(--light-surface-card);
     border: 2px solid var(--outline);
@@ -1094,6 +1212,7 @@ hr {
     gap: 24px;
 }
 
+/* Bagian atas kartu: status di kiri, badge di kanan. */
 .realization-header {
     display: flex;
     align-items: center;
@@ -1103,6 +1222,7 @@ hr {
     border-bottom: 2px solid var(--outline);
 }
 
+/* Badge status budget. Warnanya ditentukan PHP lewat class bg-secondary, bg-warning, atau bg-error. */
 .budget-badge {
     display: inline-flex;
     align-items: center;
@@ -1111,12 +1231,14 @@ hr {
     border-radius: var(--radius-sm);
 }
 
+/* Tiga kotak statistik (batas, pengeluaran, sisa). Di HP 1 kolom, di layar 640px ke atas jadi 3 kolom. */
 .stat-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
 }
 
+/* Satu kotak statistik: label kecil di atas, angka di bawah. */
 .stat-box {
     padding: 16px;
     background-color: var(--light-surface);
@@ -1127,18 +1249,21 @@ hr {
     gap: 4px;
 }
 
+/* Bagian progress bar penggunaan budget. */
 .progress-section {
     display: flex;
     flex-direction: column;
     gap: 8px;
 }
 
+/* Judul progress di kiri, persentase di kanan. */
 .progress-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
 }
 
+/* Jalur progress bar. */
 .progress-track {
     width: 100%;
     height: 40px;
@@ -1148,12 +1273,14 @@ hr {
     overflow: hidden;
 }
 
+/* Bagian progress bar yang terisi. Lebar dan warnanya diisi PHP lewat style inline, transisinya bikin perubahan terlihat halus. */
 .progress-fill {
     height: 100%;
     transition: all var(--duration-surface-enter) var(--ease-surface-enter);
 }
 
 /* Empty State */
+/* Tampilan saat belum ada data, isinya di tengah. */
 .empty-state-card {
     background-color: var(--light-surface-card);
     border: 2px solid var(--outline);
@@ -1168,16 +1295,19 @@ hr {
 }
 
 /* Tables */
+/* Pembungkus tabel supaya bisa digeser ke samping di layar sempit. */
 .table-wrap {
     width: 100%;
     overflow-x: auto;
 }
 
+/* Pembungkus tabel yang diberi border. */
 .table-wrap--bordered {
     border: 2px solid var(--outline);
     border-radius: var(--radius-md);
 }
 
+/* Gaya dasar untuk tabel transaksi, tabel data, dan tabel laporan. */
 .tx-table,
 .data-table,
 .report-table {
@@ -1186,6 +1316,7 @@ hr {
     border-collapse: collapse;
 }
 
+/* Header tabel berlatar hitam dengan teks putih. */
 .tx-table thead,
 .data-table thead,
 .report-table thead {
@@ -1194,42 +1325,50 @@ hr {
     border-bottom: 2px solid var(--outline);
 }
 
+/* Padding sel header untuk tabel transaksi dan data. Tabel laporan sedikit lebih rapat. */
 .tx-table th,
 .data-table th {
     padding: 14px 20px;
 }
 
+/* Padding sel header tabel laporan. */
 .report-table th {
     padding: 12px 16px;
 }
 
+/* Garis pemisah antar baris tabel, kecuali baris pertama. */
 .tx-table tbody tr+tr td,
 .data-table tbody tr+tr td,
 .report-table tbody tr+tr td {
     border-top: 2px solid var(--outline);
 }
 
+/* Padding sel isi tabel transaksi dan data. */
 .tx-table td,
 .data-table td {
     padding: 14px 20px;
 }
 
+/* Padding sel isi tabel laporan. */
 .report-table td {
     padding: 12px 16px;
 }
 
+/* Sel yang tampil saat tabel kosong, tulisannya di tengah. */
 .tx-table .empty-cell,
 .data-table .empty-cell {
     padding: 40px 20px;
     text-align: center;
 }
 
+/* Sel tabel kosong untuk tabel laporan. */
 .report-table .empty-cell {
     padding: 40px 16px;
     text-align: center;
 }
 
 /* Report / Print */
+/* Toolbar laporan untuk memilih periode dan mencetak. Disembunyikan saat dicetak lewat class .no-print. */
 .print-toolbar {
     background-color: var(--light-surface-beige);
     border: 2px solid var(--outline);
@@ -1242,6 +1381,7 @@ hr {
     gap: 16px;
 }
 
+/* Form untuk memilih periode laporan. */
 .period-form {
     display: flex;
     flex-wrap: wrap;
@@ -1249,6 +1389,7 @@ hr {
     gap: 12px;
 }
 
+/* Lembar laporan yang tampil di layar dan ikut tercetak. */
 .report-sheet {
     background-color: var(--light-surface-card);
     border: 2px solid var(--outline);
@@ -1259,6 +1400,7 @@ hr {
     gap: 24px;
 }
 
+/* Kop laporan. */
 .report-header {
     padding-bottom: 24px;
     border-bottom: 2px solid var(--outline);
@@ -1269,6 +1411,7 @@ hr {
     gap: 16px;
 }
 
+/* Kolom judul dan kolom info di kop laporan. */
 .report-title-col,
 .report-meta-col {
     display: flex;
@@ -1276,12 +1419,14 @@ hr {
     gap: 4px;
 }
 
+/* Grid ringkasan laporan: 1 kolom di HP, 3 kolom di layar 768px ke atas. */
 .summary-grid {
     display: grid;
     grid-template-columns: 1fr;
     gap: 16px;
 }
 
+/* Satu kotak ringkasan laporan. */
 .summary-box {
     padding: 16px;
     background-color: var(--light-surface);
@@ -1292,11 +1437,13 @@ hr {
     gap: 4px;
 }
 
+/* Kotak ringkasan berwarna lime untuk menonjolkan angka penting. */
 .summary-box--lime {
     background-color: var(--electric-lime);
     color: var(--on-electric-lime);
 }
 
+/* Bagian rincian laporan. */
 .report-details {
     display: flex;
     flex-direction: column;
@@ -1304,6 +1451,7 @@ hr {
 }
 
 /* Modal */
+/* Lapisan gelap di belakang modal. Awalnya tersembunyi, dan menutupi seluruh layar saat ditampilkan. */
 .modal-backdrop {
     position: fixed;
     inset: 0;
@@ -1315,10 +1463,12 @@ hr {
     padding: 16px;
 }
 
+/* Modal baru tampil saat class "flex" ditambahkan lewat JavaScript. */
 .modal-backdrop.flex {
     display: flex;
 }
 
+/* Kotak dialog modal dengan lebar maksimal 28rem. */
 .modal-dialog {
     width: 100%;
     max-width: 28rem;
@@ -1331,12 +1481,14 @@ hr {
     gap: 20px;
 }
 
+/* Isi modal: ikon di kiri, teks di kanan. */
 .modal-body {
     display: flex;
     align-items: flex-start;
     gap: 16px;
 }
 
+/* Ikon modal berwarna error. Versi --warning berwarna kuning. */
 .modal-icon {
     width: 48px;
     height: 48px;
@@ -1355,12 +1507,14 @@ hr {
     color: var(--on-warning);
 }
 
+/* Teks di dalam modal, disusun atas-bawah. */
 .modal-text {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
+/* Tombol aksi di bagian bawah modal, rata kanan. */
 .modal-actions {
     padding-top: 12px;
     border-top: 2px solid var(--outline);
@@ -1371,6 +1525,7 @@ hr {
 }
 
 /* Slide-Over Drawer */
+/* Lapisan gelap di belakang drawer (panel yang muncul dari sisi kanan). */
 .drawer-backdrop {
     position: fixed;
     inset: 0;
@@ -1379,6 +1534,7 @@ hr {
     justify-content: flex-end;
 }
 
+/* Panel drawer: tingginya penuh dan menempel di sisi kanan layar. */
 .drawer-panel {
     width: 100%;
     max-width: 28rem;
@@ -1389,6 +1545,7 @@ hr {
     justify-content: space-between;
 }
 
+/* Bagian judul drawer berwarna secondary. */
 .drawer-header {
     padding: 16px 20px;
     background-color: var(--secondary);
@@ -1400,6 +1557,7 @@ hr {
     gap: 12px;
 }
 
+/* Form di dalam drawer. flex 1 supaya mengisi sisa ruang. */
 .drawer-form {
     padding: 20px;
     flex: 1 1 0%;
@@ -1408,6 +1566,7 @@ hr {
     gap: 16px;
 }
 
+/* Bagian bawah drawer. margin-top auto mendorongnya ke dasar panel. */
 .drawer-footer {
     margin-top: auto;
     padding-top: 16px;
@@ -1419,6 +1578,7 @@ hr {
 }
 
 /* Toast Stack */
+/* Tumpukan toast yang dibuat lewat JavaScript, muncul di pojok kanan bawah. */
 .toast-stack {
     position: fixed;
     bottom: 24px;
@@ -1430,11 +1590,13 @@ hr {
     max-width: 24rem;
 }
 
+/* Toast dari PHP (pesan sukses atau error). Ada animasi memudar saat ditutup. */
 .toast-fixed,
 .toast-stack .toast-item {
     transition: opacity 250ms ease, transform 250ms ease;
 }
 
+/* Toast menempel di pojok kanan bawah layar dan tampil di atas elemen lain (z-index 60). */
 .toast-fixed {
     position: fixed;
     right: 24px;
@@ -1444,6 +1606,7 @@ hr {
     max-width: 24rem;
 }
 
+/* Kondisi toast saat ditutup: memudar, turun sedikit, dan tidak bisa diklik lagi. */
 .toast-fixed.toast-dismiss,
 .toast-stack .toast-item.toast-dismiss {
     opacity: 0;
@@ -1451,6 +1614,7 @@ hr {
     pointer-events: none;
 }
 
+/* Warna banner pesan sesuai jenisnya, error atau peringatan. */
 .feedback-banner.bg-error {
     background-color: var(--error);
     color: var(--on-error);
@@ -1461,6 +1625,7 @@ hr {
     color: var(--on-warning);
 }
 
+/* Untuk pengguna yang mengaktifkan "kurangi animasi" di perangkatnya, animasi toast dimatikan. */
 @media (prefers-reduced-motion: reduce) {
     .toast-fixed,
     .toast-stack .toast-item {
@@ -1468,6 +1633,7 @@ hr {
     }
 }
 
+/* Satu toast: ikon dan teks sejajar, dengan border tebal. */
 .toast-item {
     display: flex;
     align-items: center;
@@ -1478,6 +1644,7 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Layar HP kecil: toast diberi jarak lebih tipis dari tepi layar. */
 @media (max-width: 480px) {
     .toast-fixed {
         right: 16px;
@@ -1486,6 +1653,7 @@ hr {
     }
 }
 
+/* Tombol kecil untuk menutup toast. */
 .toast-close-btn {
     width: 28px;
     height: 28px;
@@ -1498,6 +1666,7 @@ hr {
 }
 
 /* Auth Pages (Login & Register) */
+/* Halaman login dan registrasi: isinya diletakkan di tengah layar. */
 .auth-shell {
     min-height: 1024px;
     display: flex;
@@ -1507,6 +1676,7 @@ hr {
     padding: 24px;
 }
 
+/* Wadah form login dengan lebar maksimal 28rem. */
 .auth-container {
     width: 100%;
     max-width: 28rem;
@@ -1515,6 +1685,7 @@ hr {
     gap: 24px;
 }
 
+/* Baris logo di halaman login. */
 .auth-brand-row {
     display: flex;
     align-items: center;
@@ -1522,12 +1693,14 @@ hr {
     gap: 16px;
 }
 
+/* Logo dan nama aplikasi di sisi kiri. */
 .auth-brand-left {
     display: flex;
     align-items: center;
     gap: 12px;
 }
 
+/* Kotak ikon logo di halaman login. */
 .auth-brand-icon {
     width: 44px;
     height: 44px;
@@ -1539,11 +1712,13 @@ hr {
     justify-content: center;
 }
 
+/* Teks nama aplikasi di halaman login. */
 .auth-brand-text {
     display: flex;
     flex-direction: column;
 }
 
+/* Kartu yang membungkus form login atau registrasi. */
 .auth-card {
     background-color: var(--light-surface-card);
     border: 2px solid var(--outline);
@@ -1551,6 +1726,7 @@ hr {
     overflow: hidden;
 }
 
+/* Header kartu login berwarna secondary. Versi --lime berwarna lime. */
 .auth-card-header {
     padding: 20px 24px;
     background-color: var(--secondary);
@@ -1567,12 +1743,14 @@ hr {
     color: var(--on-electric-lime);
 }
 
+/* Judul dan subjudul di header kartu login. */
 .auth-header-text {
     display: flex;
     flex-direction: column;
     gap: 2px;
 }
 
+/* Badge kecil di header kartu login. */
 .auth-badge {
     flex-shrink: 0;
     display: inline-flex;
@@ -1584,6 +1762,7 @@ hr {
     border-radius: var(--radius-sm);
 }
 
+/* Isi kartu login. */
 .auth-body {
     padding: 24px;
     display: flex;
@@ -1591,6 +1770,7 @@ hr {
     gap: 20px;
 }
 
+/* Kotak pesan error atau sukses di halaman login. */
 .auth-alert {
     align-items: flex-start;
     gap: 12px;
@@ -1599,12 +1779,14 @@ hr {
     border-radius: var(--radius-sm);
 }
 
+/* Susunan isian form login. */
 .auth-form {
     display: flex;
     flex-direction: column;
     gap: 16px;
 }
 
+/* Kolom input di form login. */
 .auth-input {
     width: 100%;
     min-height: 44px;
@@ -1615,25 +1797,30 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Warna teks petunjuk di dalam input. */
 .auth-input::placeholder {
     color: var(--light-on-surface-muted);
 }
 
+/* Tampilan input login saat sedang diisi. */
 .auth-input:focus {
     outline: none;
     box-shadow: 2px 2px 0px #000000, 0 0 0 2px var(--outline);
 }
 
+/* Pembungkus input password, supaya tombol mata bisa ditaruh di dalamnya. */
 .password-wrap {
     position: relative;
     display: flex;
     align-items: center;
 }
 
+/* Padding kanan ditambah supaya teks password tidak tertutup tombol mata. */
 .auth-input--pwd {
     padding-right: 48px;
 }
 
+/* Tombol untuk menampilkan atau menyembunyikan password, menempel di kanan input. */
 .toggle-pwd-btn {
     position: absolute;
     right: 8px;
@@ -1646,15 +1833,18 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Latar tombol mata berubah saat di-hover. */
 .toggle-pwd-btn:hover {
     background-color: var(--light-surface-beige);
 }
 
+/* Garis fokus tombol mata untuk pengguna keyboard. */
 .toggle-pwd-btn:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px var(--outline);
 }
 
+/* Tombol kirim form login, selebar form. */
 .btn-submit {
     margin-top: 8px;
     width: 100%;
@@ -1670,11 +1860,13 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Garis fokus dibuat dua lapis (putih lalu hitam) supaya tetap kelihatan di atas latar kuning. */
 .btn-submit:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px var(--outline);
 }
 
+/* Bagian bawah kartu login, berisi link ke halaman login atau registrasi. */
 .auth-footer {
     padding: 16px 24px;
     background-color: var(--light-surface-beige);
@@ -1686,6 +1878,7 @@ hr {
     gap: 8px;
 }
 
+/* Link dengan garis bawah tebal. */
 .auth-link {
     text-decoration: underline;
     text-decoration-thickness: 2px;
@@ -1693,15 +1886,18 @@ hr {
     border-radius: var(--radius-default);
 }
 
+/* Warna link saat di-hover. */
 .auth-link:hover {
     color: var(--light-on-surface-muted);
 }
 
+/* Garis fokus link untuk pengguna keyboard. */
 .auth-link:focus-visible {
     outline: none;
     box-shadow: 0 0 0 2px var(--outline);
 }
 
+/* Kotak catatan di halaman login. */
 .auth-note {
     padding: 12px 16px;
     background-color: var(--light-surface-beige);
@@ -1713,6 +1909,7 @@ hr {
 }
 
 /* Visibility Utilities (after component classes so .hidden always wins) */
+/* Class bantu untuk menampilkan atau menyembunyikan elemen. Sengaja ditaruh paling bawah supaya .hidden selalu menang (pakai !important). */
 .flex {
     display: flex;
 }
@@ -1722,6 +1919,7 @@ hr {
 }
 
 /* Responsive Breakpoints */
+/* Layar 640px ke atas (tablet kecil): padding lebih lega, judul utama membesar, dan stat-grid jadi 3 kolom. */
 @media (min-width: 640px) {
     .page-shell {
         padding-left: 24px;
@@ -1757,6 +1955,7 @@ hr {
     }
 }
 
+/* Layar 768px ke atas (tablet): grid ringkasan jadi 3 kolom dan form transaksi pakai grid 12 kolom. col-md-N artinya lebar N dari 12 kolom. */
 @media (min-width: 768px) {
 
     .kpi-grid,
@@ -1787,6 +1986,7 @@ hr {
     }
 }
 
+/* Layar 1024px ke atas (desktop): grid budget dan dashboard jadi 12 kolom. col-lg-5 dan col-lg-7 membentuk tata letak halaman budget. */
 @media (min-width: 1024px) {
     .page-shell {
         padding-left: 32px;
@@ -1823,6 +2023,7 @@ hr {
 }
 
 /* Print Rules */
+/* Aturan saat dicetak: elemen .no-print disembunyikan, latar kotak-kotak dan bayangan dihilangkan supaya hasil cetak bersih. */
 @media print {
     .no-print {
         display: none !important;
